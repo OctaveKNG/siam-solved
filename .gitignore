@@ -1,0 +1,12 @@
+out/
+*.bin
+*.bin.tmp
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.bbl
+paper/*.synctex.gz
+paper/*.pdf
+!paper/siam.pdf

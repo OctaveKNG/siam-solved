@@ -1,0 +1,53 @@
+[2026-12-19 19:25:14] === job n4k2: N=4 rocks=2 animals per side=2 variant=full rules; threads 28; stop at none
+[2026-12-19 19:25:14] machine: M1, 28 logical CPUs, 62.2 GB RAM
+[2026-12-19 19:25:16] slots 35348229; table 70 MB (2 byte(s) per slot); 51 GB RAM available
+[2026-12-19 19:25:16] selftest: out-of-range 0, decode-roundtrip 0, symmetry-invariance 0 ; valid slots 0 of 35348229
+[2026-12-19 19:25:16] bench: 20000 positions, 25.09 moves each, 2.567 us per position (1 thread), checksum 27410
+[2026-12-19 19:25:16] rough time of one full pass: 0.0 h with 28 threads (a full solve takes several times that)
+[2026-12-19 19:25:16] solving from scratch
+slots 35348229, valid classes 25252257 (0.3 s)
+pass 1: +1809257 wins, +0 losses, anomalies 0 (1.6 s)
+pass 2: +0 wins, +1411948 losses, anomalies 0 (1.5 s)
+pass 3: +10618008 wins, +0 losses, anomalies 0 (1.5 s)
+pass 4: +0 wins, +2001873 losses, anomalies 0 (0.8 s)
+pass 5: +1749465 wins, +0 losses, anomalies 0 (0.6 s)
+pass 6: +0 wins, +778134 losses, anomalies 0 (0.5 s)
+pass 7: +636588 wins, +0 losses, anomalies 0 (0.5 s)
+pass 8: +0 wins, +592267 losses, anomalies 0 (0.5 s)
+pass 9: +473068 wins, +0 losses, anomalies 0 (0.4 s)
+pass 10: +0 wins, +255483 losses, anomalies 0 (0.4 s)
+pass 11: +214144 wins, +0 losses, anomalies 0 (0.4 s)
+pass 12: +0 wins, +112291 losses, anomalies 0 (0.4 s)
+pass 13: +130034 wins, +0 losses, anomalies 0 (0.3 s)
+pass 14: +0 wins, +84878 losses, anomalies 0 (0.3 s)
+pass 15: +102553 wins, +0 losses, anomalies 0 (0.3 s)
+pass 16: +0 wins, +81465 losses, anomalies 0 (0.3 s)
+pass 17: +76139 wins, +0 losses, anomalies 0 (0.3 s)
+pass 18: +0 wins, +24131 losses, anomalies 0 (0.3 s)
+pass 19: +16015 wins, +0 losses, anomalies 0 (0.3 s)
+pass 20: +0 wins, +14857 losses, anomalies 0 (0.3 s)
+pass 21: +9754 wins, +0 losses, anomalies 0 (0.3 s)
+pass 22: +0 wins, +10810 losses, anomalies 0 (0.3 s)
+pass 23: +9841 wins, +0 losses, anomalies 0 (0.3 s)
+pass 24: +0 wins, +4896 losses, anomalies 0 (0.3 s)
+pass 25: +4889 wins, +0 losses, anomalies 0 (0.3 s)
+pass 26: +0 wins, +3859 losses, anomalies 0 (0.3 s)
+pass 27: +1875 wins, +0 losses, anomalies 0 (0.3 s)
+pass 28: +0 wins, +1006 losses, anomalies 0 (0.3 s)
+pass 29: +2042 wins, +0 losses, anomalies 0 (0.3 s)
+pass 30: +0 wins, +525 losses, anomalies 0 (0.3 s)
+pass 31: +944 wins, +0 losses, anomalies 0 (0.3 s)
+pass 32: +0 wins, +436 losses, anomalies 0 (0.3 s)
+pass 33: +327 wins, +0 losses, anomalies 0 (0.3 s)
+pass 34: +0 wins, +57 losses, anomalies 0 (0.3 s)
+pass 35: +251 wins, +0 losses, anomalies 0 (0.3 s)
+pass 36: +0 wins, +68 losses, anomalies 0 (0.3 s)
+pass 37: +469 wins, +0 losses, anomalies 0 (0.3 s)
+pass 38: +0 wins, +246 losses, anomalies 0 (0.3 s)
+pass 39: +196 wins, +0 losses, anomalies 0 (0.3 s)
+pass 40: +0 wins, +141 losses, anomalies 0 (0.3 s)
+pass 41: +228 wins, +0 losses, anomalies 0 (0.3 s)
+pass 42: +0 wins, +0 losses, anomalies 0 (0.3 s)
+solve time 19.4 s
+[2026-12-19 19:25:35] solved
+[2026-12-19 19:25:43] done: value of the initial position D; table no reference checksum for n4k2; report in out/n4k2/RESULT.txt

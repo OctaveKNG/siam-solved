@@ -1,0 +1,58 @@
+STATUS: DONE
+job n3k1: N=3, rocks=1, animals per side=1; machine M1, 28 threads; 2 byte(s) per slot
+VALUE OF THE INITIAL POSITION: D   (D = draw, Wd = first player wins in d plies, Ld = loses)
+
+--- verification
+verify: valid 1095  win 513  loss 61  draw 521  errors 0
+moves per position: mean 12.673 max 32 ; longest win 5 plies, longest loss 4 plies
+
+--- independent cross-check (Python reference rules, 300 random positions)
+crosscheck: 300 agree, 0 disagree, 0 skipped (distance > 7); draws checked to 5 plies; 1 s
+
+--- solve passes
+slots 2883, valid classes 1095 (0.0 s)
+pass 1: +48 wins, +0 losses, anomalies 0 (0.0 s)
+pass 2: +0 wins, +40 losses, anomalies 0 (0.0 s)
+pass 3: +438 wins, +0 losses, anomalies 0 (0.0 s)
+pass 4: +0 wins, +21 losses, anomalies 0 (0.0 s)
+pass 5: +27 wins, +0 losses, anomalies 0 (0.0 s)
+pass 6: +0 wins, +0 losses, anomalies 0 (0.0 s)
+solve time 0.0 s
+
+--- value of every first move
+position ....#....  index 1922  value D
+  enter a1 N             D
+  enter a1 E             D
+  enter a1 S             D
+  enter a1 W             D
+  enter b1 N             D
+  enter b1 E             D
+  enter b1 S             D
+  enter b1 W             D
+  enter c1 N             D
+  enter c1 E             D
+  enter c1 S             D
+  enter c1 W             D
+  enter a2 N             D
+  enter a2 E             D
+  enter a2 S             D
+  enter a2 W             D
+  enter c2 N             D
+  enter c2 E             D
+  enter c2 S             D
+  enter c2 W             D
+  enter a3 N             D
+  enter a3 E             D
+  enter a3 S             D
+  enter a3 W             D
+  enter b3 N             D
+  enter b3 E             D
+  enter b3 S             D
+  enter b3 W             D
+  enter c3 N             D
+  enter c3 E             D
+  enter c3 S             D
+  enter c3 W             D
+
+--- table sha256: 2c743f60897cbc2653ca776a4aef55b9d98082fde5e61c1ef9f32a49b805ac19
+--- reference: no reference checksum for n3k1

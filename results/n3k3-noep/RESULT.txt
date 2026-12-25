@@ -1,0 +1,75 @@
+STATUS: DONE
+job n3k3-noep: N=3, rocks=1, animals per side=3; machine M1, 28 threads; 2 byte(s) per slot
+VARIANT: NO ENTRY PUSH (no entry onto an occupied border square), for both players
+VALUE OF THE INITIAL POSITION: D   (D = draw, Wd = first player wins in d plies, Ld = loses)
+
+--- verification
+verify: valid 4189045  win 2878993  loss 999381  draw 310671  errors 0
+moves per position: mean 23.019 max 55 ; longest win 21 plies, longest loss 20 plies
+
+--- independent cross-check (Python reference rules, 300 random positions)
+not applicable: the Python reference rules implement the full rules only
+
+--- solve passes
+slots 11166147, valid classes 4189045 (0.1 s)
+pass 1: +623665 wins, +0 losses, anomalies 0 (0.3 s)
+pass 2: +0 wins, +396327 losses, anomalies 0 (0.3 s)
+pass 3: +1860620 wins, +0 losses, anomalies 0 (0.2 s)
+pass 4: +0 wins, +218069 losses, anomalies 0 (0.1 s)
+pass 5: +147907 wins, +0 losses, anomalies 0 (0.1 s)
+pass 6: +0 wins, +213315 losses, anomalies 0 (0.1 s)
+pass 7: +131953 wins, +0 losses, anomalies 0 (0.1 s)
+pass 8: +0 wins, +105440 losses, anomalies 0 (0.1 s)
+pass 9: +51120 wins, +0 losses, anomalies 0 (0.1 s)
+pass 10: +0 wins, +35849 losses, anomalies 0 (0.1 s)
+pass 11: +33517 wins, +0 losses, anomalies 0 (0.1 s)
+pass 12: +0 wins, +18718 losses, anomalies 0 (0.1 s)
+pass 13: +20547 wins, +0 losses, anomalies 0 (0.1 s)
+pass 14: +0 wins, +6289 losses, anomalies 0 (0.1 s)
+pass 15: +6315 wins, +0 losses, anomalies 0 (0.1 s)
+pass 16: +0 wins, +2509 losses, anomalies 0 (0.1 s)
+pass 17: +2213 wins, +0 losses, anomalies 0 (0.1 s)
+pass 18: +0 wins, +2286 losses, anomalies 0 (0.1 s)
+pass 19: +1066 wins, +0 losses, anomalies 0 (0.1 s)
+pass 20: +0 wins, +579 losses, anomalies 0 (0.1 s)
+pass 21: +70 wins, +0 losses, anomalies 0 (0.1 s)
+pass 22: +0 wins, +0 losses, anomalies 0 (0.1 s)
+solve time 2.4 s
+
+--- value of every first move
+position ....#....  index 7444098  value D
+  enter a1 N             D
+  enter a1 E             D
+  enter a1 S             D
+  enter a1 W             D
+  enter b1 N             D
+  enter b1 E             D
+  enter b1 S             D
+  enter b1 W             D
+  enter c1 N             D
+  enter c1 E             D
+  enter c1 S             D
+  enter c1 W             D
+  enter a2 N             D
+  enter a2 E             D
+  enter a2 S             D
+  enter a2 W             D
+  enter c2 N             D
+  enter c2 E             D
+  enter c2 S             D
+  enter c2 W             D
+  enter a3 N             D
+  enter a3 E             D
+  enter a3 S             D
+  enter a3 W             D
+  enter b3 N             D
+  enter b3 E             D
+  enter b3 S             D
+  enter b3 W             D
+  enter c3 N             D
+  enter c3 E             D
+  enter c3 S             D
+  enter c3 W             D
+
+--- table sha256: 53ff28230b20b9b7ae4ba0ea6e237ee65d16b8f8b740510ce34e5a5d42e68dc9
+--- reference: MATCH: identical to the reference table

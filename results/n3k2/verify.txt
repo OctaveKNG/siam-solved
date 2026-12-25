@@ -1,0 +1,24 @@
+verify: valid 147613  win 96122  loss 21297  draw 30194  errors 0
+moves per position: mean 20.476 max 49 ; longest win 21 plies, longest loss 20 plies
+depth histogram (depth: wins losses)
+1: 14393 0
+2: 0 9397
+3: 65691 0
+4: 0 1777
+5: 4300 0
+6: 0 2525
+7: 3203 0
+8: 0 1641
+9: 2240 0
+10: 0 1155
+11: 2331 0
+12: 0 2871
+13: 1935 0
+14: 0 1300
+15: 1242 0
+16: 0 423
+17: 523 0
+18: 0 50
+19: 163 0
+20: 0 158
+21: 101 0

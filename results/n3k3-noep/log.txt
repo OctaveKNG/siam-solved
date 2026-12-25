@@ -1,0 +1,33 @@
+[2026-12-19 19:22:16] === job n3k3-noep: N=3 rocks=1 animals per side=3 variant=noep; threads 28; stop at none
+[2026-12-19 19:22:16] machine: M1, 28 logical CPUs, 62.2 GB RAM
+[2026-12-19 19:22:18] slots 11166147; table 22 MB (2 byte(s) per slot); 55 GB RAM available
+[2026-12-19 19:22:18] selftest: out-of-range 0, decode-roundtrip 0, symmetry-invariance 0 ; valid slots 0 of 11166147
+[2026-12-19 19:22:18] bench: 20000 positions, 23.04 moves each, 3.247 us per position (1 thread), checksum 3579
+[2026-12-19 19:22:18] rough time of one full pass: 0.0 h with 28 threads (a full solve takes several times that)
+[2026-12-19 19:22:18] solving from scratch
+slots 11166147, valid classes 4189045 (0.1 s)
+pass 1: +623665 wins, +0 losses, anomalies 0 (0.3 s)
+pass 2: +0 wins, +396327 losses, anomalies 0 (0.3 s)
+pass 3: +1860620 wins, +0 losses, anomalies 0 (0.2 s)
+pass 4: +0 wins, +218069 losses, anomalies 0 (0.1 s)
+pass 5: +147907 wins, +0 losses, anomalies 0 (0.1 s)
+pass 6: +0 wins, +213315 losses, anomalies 0 (0.1 s)
+pass 7: +131953 wins, +0 losses, anomalies 0 (0.1 s)
+pass 8: +0 wins, +105440 losses, anomalies 0 (0.1 s)
+pass 9: +51120 wins, +0 losses, anomalies 0 (0.1 s)
+pass 10: +0 wins, +35849 losses, anomalies 0 (0.1 s)
+pass 11: +33517 wins, +0 losses, anomalies 0 (0.1 s)
+pass 12: +0 wins, +18718 losses, anomalies 0 (0.1 s)
+pass 13: +20547 wins, +0 losses, anomalies 0 (0.1 s)
+pass 14: +0 wins, +6289 losses, anomalies 0 (0.1 s)
+pass 15: +6315 wins, +0 losses, anomalies 0 (0.1 s)
+pass 16: +0 wins, +2509 losses, anomalies 0 (0.1 s)
+pass 17: +2213 wins, +0 losses, anomalies 0 (0.1 s)
+pass 18: +0 wins, +2286 losses, anomalies 0 (0.1 s)
+pass 19: +1066 wins, +0 losses, anomalies 0 (0.1 s)
+pass 20: +0 wins, +579 losses, anomalies 0 (0.1 s)
+pass 21: +70 wins, +0 losses, anomalies 0 (0.1 s)
+pass 22: +0 wins, +0 losses, anomalies 0 (0.1 s)
+solve time 2.4 s
+[2026-12-19 19:22:20] solved
+[2026-12-19 19:22:21] done: value of the initial position D; table MATCH: identical to the reference table; report in out/n3k3-noep/RESULT.txt

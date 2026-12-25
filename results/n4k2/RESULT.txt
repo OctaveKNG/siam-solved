@@ -1,0 +1,110 @@
+STATUS: DONE
+job n4k2: N=4, rocks=2, animals per side=2; machine M1, 28 threads; 2 byte(s) per slot
+VALUE OF THE INITIAL POSITION: D   (D = draw, Wd = first player wins in d plies, Ld = loses)
+
+--- verification
+verify: valid 25252257  win 15856087  loss 5379371  draw 4016799  errors 0
+moves per position: mean 25.106 max 65 ; longest win 41 plies, longest loss 40 plies
+
+--- independent cross-check (Python reference rules, 300 random positions)
+crosscheck: 274 agree, 0 disagree, 26 skipped (distance > 7); draws checked to 5 plies; 6 s
+
+--- solve passes
+slots 35348229, valid classes 25252257 (0.3 s)
+pass 1: +1809257 wins, +0 losses, anomalies 0 (1.6 s)
+pass 2: +0 wins, +1411948 losses, anomalies 0 (1.5 s)
+pass 3: +10618008 wins, +0 losses, anomalies 0 (1.5 s)
+pass 4: +0 wins, +2001873 losses, anomalies 0 (0.8 s)
+pass 5: +1749465 wins, +0 losses, anomalies 0 (0.6 s)
+pass 6: +0 wins, +778134 losses, anomalies 0 (0.5 s)
+pass 7: +636588 wins, +0 losses, anomalies 0 (0.5 s)
+pass 8: +0 wins, +592267 losses, anomalies 0 (0.5 s)
+pass 9: +473068 wins, +0 losses, anomalies 0 (0.4 s)
+pass 10: +0 wins, +255483 losses, anomalies 0 (0.4 s)
+pass 11: +214144 wins, +0 losses, anomalies 0 (0.4 s)
+pass 12: +0 wins, +112291 losses, anomalies 0 (0.4 s)
+pass 13: +130034 wins, +0 losses, anomalies 0 (0.3 s)
+pass 14: +0 wins, +84878 losses, anomalies 0 (0.3 s)
+pass 15: +102553 wins, +0 losses, anomalies 0 (0.3 s)
+pass 16: +0 wins, +81465 losses, anomalies 0 (0.3 s)
+pass 17: +76139 wins, +0 losses, anomalies 0 (0.3 s)
+pass 18: +0 wins, +24131 losses, anomalies 0 (0.3 s)
+pass 19: +16015 wins, +0 losses, anomalies 0 (0.3 s)
+pass 20: +0 wins, +14857 losses, anomalies 0 (0.3 s)
+pass 21: +9754 wins, +0 losses, anomalies 0 (0.3 s)
+pass 22: +0 wins, +10810 losses, anomalies 0 (0.3 s)
+pass 23: +9841 wins, +0 losses, anomalies 0 (0.3 s)
+pass 24: +0 wins, +4896 losses, anomalies 0 (0.3 s)
+pass 25: +4889 wins, +0 losses, anomalies 0 (0.3 s)
+pass 26: +0 wins, +3859 losses, anomalies 0 (0.3 s)
+pass 27: +1875 wins, +0 losses, anomalies 0 (0.3 s)
+pass 28: +0 wins, +1006 losses, anomalies 0 (0.3 s)
+pass 29: +2042 wins, +0 losses, anomalies 0 (0.3 s)
+pass 30: +0 wins, +525 losses, anomalies 0 (0.3 s)
+pass 31: +944 wins, +0 losses, anomalies 0 (0.3 s)
+pass 32: +0 wins, +436 losses, anomalies 0 (0.3 s)
+pass 33: +327 wins, +0 losses, anomalies 0 (0.3 s)
+pass 34: +0 wins, +57 losses, anomalies 0 (0.3 s)
+pass 35: +251 wins, +0 losses, anomalies 0 (0.3 s)
+pass 36: +0 wins, +68 losses, anomalies 0 (0.3 s)
+pass 37: +469 wins, +0 losses, anomalies 0 (0.3 s)
+pass 38: +0 wins, +246 losses, anomalies 0 (0.3 s)
+pass 39: +196 wins, +0 losses, anomalies 0 (0.3 s)
+pass 40: +0 wins, +141 losses, anomalies 0 (0.3 s)
+pass 41: +228 wins, +0 losses, anomalies 0 (0.3 s)
+pass 42: +0 wins, +0 losses, anomalies 0 (0.3 s)
+solve time 19.4 s
+
+--- value of every first move
+position .........##.....  index 20198988  value D
+  enter a1 N             D
+  enter a1 E             D
+  enter a1 S             D
+  enter a1 W             D
+  enter b1 N             D
+  enter b1 E             D
+  enter b1 S             D
+  enter b1 W             D
+  enter c1 N             D
+  enter c1 E             D
+  enter c1 S             D
+  enter c1 W             D
+  enter d1 N             D
+  enter d1 E             D
+  enter d1 S             D
+  enter d1 W             D
+  enter a2 N             D
+  enter a2 E             D
+  enter a2 S             D
+  enter a2 W             D
+  enter d2 N             D
+  enter d2 E             D
+  enter d2 S             D
+  enter d2 W             D
+  enter a3 N             D
+  enter a3 E             D
+  enter a3 S             D
+  enter a3 W             D
+  enter d3 N             D
+  enter d3 E             D
+  enter d3 S             D
+  enter d3 W             D
+  enter a4 N             D
+  enter a4 E             D
+  enter a4 S             D
+  enter a4 W             D
+  enter b4 N             D
+  enter b4 E             D
+  enter b4 S             D
+  enter b4 W             D
+  enter c4 N             D
+  enter c4 E             D
+  enter c4 S             D
+  enter c4 W             D
+  enter d4 N             D
+  enter d4 E             D
+  enter d4 S             D
+  enter d4 W             D
+
+--- table sha256: d4ae6e3b8875d6907e9a7f8a441bc85a3bab8d616fe08155a51205e0560a482f
+--- reference: no reference checksum for n4k2

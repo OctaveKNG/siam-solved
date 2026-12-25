@@ -1,0 +1,66 @@
+$ python3 -I tests/test_rules.py out/checks/siam_n5k5
+ok    Fig. 1b: an elephant on c2 facing N pushes the rock c3 to c4 (one rock, force 1)
+ok    Fig. 1c: a rhinoceros on c4 facing S cancels it (force 1-1 = 0)
+ok    two rocks need force 2: one elephant alone cannot push c3 and d3
+ok    two rocks, force 2: two elephants facing E push them
+ok    an animal facing sideways counts 0: elephant facing N in the line, force 1 < 2 rocks
+ok    an animal pushed off the board leaves it: the elephant on c4 pushes the rhinoceros on c5 (facing sideways) off
+ok    the winner need not be the pusher: the rhinoceros facing E is the closest to the rock that falls
+ok    ... and the pusher wins when its own animal is the closest one facing the push
+ok    an animal facing the pusher cancels a facing animal of the pusher's side (force 1+1-1 = 1 < 2 rocks)
+ok    corner entry by pushing, from below: enter a1 facing N pushes the rock a1 to a2
+ok    corner entry by pushing, from the left: enter a1 facing E pushes the rock a1 to b1
+ok    an entry pushes only inward: no entry on b1 facing W
+ok    no entry by pushing on an inner square (c2 is not on the border)
+ok    a rotation must change the orientation: no move leaves the board unchanged
+ok    an exit is allowed from a border square (a1)
+ok    no exit from an inner square
+16/16 cases pass in both implementations, with identical successor sets
+
+$ python3 -I python/check_moves.py out/checks/siam_n5k1 5 1 1500 1
+check_moves Siam(5,1): 1500 positions x 2 players: 3000 identical, 0 different; 107722 moves compared
+
+$ python3 -I python/check_moves.py out/checks/siam_n5k2 5 2 2000 2
+check_moves Siam(5,2): 2000 positions x 2 players: 4000 identical, 0 different; 207712 moves compared
+
+$ python3 -I python/check_moves.py out/checks/siam_n5k5 5 5 2000 5
+check_moves Siam(5,5): 2000 positions x 2 players: 4000 identical, 0 different; 288166 moves compared
+
+$ python3 -I python/check_moves.py out/checks/siam_n3k5 3 5 1000 35
+check_moves Siam(3,5): 1000 positions x 2 players: 2000 identical, 0 different; 64428 moves compared
+
+$ python3 -I python/check_moves.py out/checks/siam_n4k3 4 3 1000 43
+check_moves Siam(4,3): 1000 positions x 2 players: 2000 identical, 0 different; 93583 moves compared
+
+$ python3 -I python/count_positions.py --check
+ n  k              positions       up to symmetry  2-bit table  check
+ 3  1                  8,649                1,095        274 B  paper ok, solver valid slots ok
+ 3  2              1,177,929              147,613      36.9 kB  paper ok, solver valid slots ok
+ 3  3             33,498,441            4,189,045      1.05 MB  paper ok, solver valid slots ok
+ 3  4            193,810,761           24,232,753      6.06 MB  paper ok, solver valid slots ok
+ 3  5            322,834,761           40,365,073      10.1 MB  paper ok, solver valid slots ok
+ 4  1                363,000               45,381      11.3 kB  paper ok, solver valid slots ok
+ 4  2            201,989,880           25,252,257      6.31 MB  paper ok, solver valid slots ok
+ 4  3         34,894,393,080        4,361,802,657      1.09 GB  paper ok, solver valid slots ok
+ 4  4      2,207,186,755,320      275,898,616,113        69 GB  paper ok
+ 5  1             17,408,700            2,176,959       544 kB  paper ok, solver valid slots ok
+ 5  2         27,236,970,300        3,404,697,751       851 MB  paper ok, solver valid slots ok
+ 5  3     15,360,866,666,300    1,920,109,616,951       480 GB  paper ok
+ 5  4  3,860,930,101,866,300  482,616,292,480,951       121 TB  paper ok
+ 5  5 478,117,231,420,419,900 59,764,654,232,412,151      14.9 PB  paper ok
+all counts agree
+
+$ python3 -I python/exact_check.py out/n3k1/siam_v16 out/n3k1/table.bin 3 1
+exact_check Siam(3,1): python 8649 positions (W 4064, L 468, D 4117); C 1095 classes, 1095 identical values and depths, 0 different; 0 values changed by a symmetry
+
+$ python3 -I python/exact_check.py out/n3k2/siam_v16 out/n3k2/table.bin 3 2
+exact_check Siam(3,2): python 1177929 positions (W 767728, L 169784, D 240417); C 147613 classes, 147613 identical values and depths, 0 different; 0 values changed by a symmetry
+
+$ python3 -I python/exact_check.py out/n4k1/siam_v16 out/n4k1/table.bin 4 1
+exact_check Siam(4,1): python 363000 positions (W 219234, L 76736, D 67030); C 45381 classes, 45381 identical values and depths, 0 different; 0 values changed by a symmetry
+
+ALL CHECKS PASSED
+
+real	1m23.420s
+user	1m26.704s
+sys	0m13.633s

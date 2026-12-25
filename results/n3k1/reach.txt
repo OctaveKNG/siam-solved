@@ -1,0 +1,5 @@
+STATUS: DONE
+job reach n3k1 on M1, 28 threads; table out/n3k1/table.bin, sha256 2c743f60897cbc2653ca776a4aef55b9d98082fde5e61c1ef9f32a49b805ac19
+N=3 K=1: 1095 positions reachable from the initial position (up to symmetry), the farthest 8 plies away; search 0.2 s
+  all       1095 positions: W 46.85%, L 5.57%, D 521 (47.58%); longest win 5, longest loss 4
+  reachable 1095 positions: W 46.85%, L 5.57%, D 521 (47.58%); longest win 5, longest loss 4

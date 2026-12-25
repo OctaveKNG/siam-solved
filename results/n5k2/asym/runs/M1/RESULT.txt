@@ -1,0 +1,9 @@
+Siam(5,2), defender restricted by M1, attacker under the full rules; machine M4, 20 threads
+mask 1: slots 3777649359 per role, valid classes 3404697751 per role (22.6 s)
+solve time 6995.8 s
+verify role 0 (D to move): valid 3404697751  win 0  loss 3404697751  draw 0  errors 0 ; moves mean 27.808 max 83 ; longest win 0, longest loss 36
+verify role 1 (A to move): valid 3404697751  win 3404697751  loss 0  draw 0  errors 0 ; moves mean 27.861 max 83 ; longest win 35, longest loss 0
+verify: errors 0
+role 0 (D to move) position ...........###........... value L26
+role 1 (A to move) position ...........###........... value W23
+sha256 6c14e64085ecc6b9771935a500eb8b1bda574f9045c90a0fd3256bee7b9732ec

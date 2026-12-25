@@ -1,0 +1,120 @@
+  1 elephants W23   played enter b1 N         n=32 best= 4 [W23x4 Dx8 L24x12 L20x8]
+      best moves: enter b1 N; enter a2 E; enter c2 W; enter b3 S
+  2 rhinos    L22   played enter a3 E         n=29 best= 2 [L22x2 L12x4 L6x2 L4x20 L2x1]
+      best moves: enter a3 E; enter c3 W
+  3 elephants W21   played enter c2 W         n=40 best= 2 [W21x2 W23x1 W27x1 W33x1 W43x1 W53x1 Dx1 L72x1 L60x1 L58x2 L48x1 L32x2 L28x3 L26x4 L22x4 L20x1 L18x1 L16x2 L14x3 L12x2 L10x2 L8x2 L4x1]
+      best moves: enter c2 W; push b1 N
+  4 rhinos    L20   played enter a2 E         n=36 best= 1 [L20x1 L16x1 L14x2 L10x14 L8x1 L4x15 L2x2]
+      best moves: enter a2 E
+  5 elephants W19   played enter c1 N         n=46 best= 1 [W19x1 L50x1 L48x1 L36x1 L30x1 L24x2 L20x2 L16x3 L14x1 L6x4 L4x28 L2x1]
+      best moves: enter c1 N
+  6 rhinos    L18   played enter c3 W         n=35 best= 1 [L18x1 L4x32 L2x2]
+      best moves: enter c3 W
+  7 elephants W17   played rotate b1 W        n=34 best= 1 [W17x1 W31x2 W51x1 W57x1 Dx2 L50x1 L30x1 L24x1 L22x1 L20x3 L18x1 L14x3 L12x1 L10x3 L8x2 L6x3 L4x6 L2x1]
+      best moves: rotate b1 W
+  8 rhinos    L16   played enter-push c1 N    n=40 best= 1 [L16x1 L6x6 L4x32 L2x1]
+      best moves: enter-push c1 N
+  9 elephants W15   played enter-push b1 N    n=36 best= 1 [W15x1 L6x23 L4x11 L2x1]
+      best moves: enter-push b1 N
+ 10 rhinos    L14   played enter-push c1 W    n=29 best= 1 [L14x1 L2x27 L1x1]
+      best moves: enter-push c1 W
+ 11 elephants W13   played rotate b2 N        n=17 best= 1 [W13x1 L64x1 L2x15]
+      best moves: rotate b2 N
+ 12 rhinos    L12   played push a2 E          n=19 best= 1 [L12x1 L2x17 L1x1]
+      best moves: push a2 E
+ 13 elephants W11   played enter-push c3 W    n=28 best= 1 [W11x1 L12x1 L2x25 L1x1]
+      best moves: enter-push c3 W
+ 14 rhinos    L10   played enter-push a3 S    n=28 best= 1 [L10x1 L2x26 L1x1]
+      best moves: enter-push a3 S
+ 15 elephants W9    played exit c2            n=19 best= 1 [W9x1 W11x2 L8x2 L6x1 L4x13]
+      best moves: exit c2
+ 16 rhinos    L8    played push c1 W          n=25 best= 1 [L8x1 L6x1 L4x23]
+      best moves: push c1 W
+ 17 elephants W7    played enter-push b3 S    n=29 best= 1 [W7x1 W11x1 L24x1 L10x1 L6x19 L4x3 L2x3]
+      best moves: enter-push b3 S
+ 18 rhinos    L6    played enter-push a3 S    n=30 best= 1 [L6x1 L4x1 L2x28]
+      best moves: enter-push a3 S
+ 19 elephants W5    played enter-push a1 E    n=35 best= 1 [W5x1 L2x33 L1x1]
+      best moves: enter-push a1 E
+ 20 rhinos    L4    played enter-push c3 W    n=28 best= 1 [L4x1 L2x26 L1x1]
+      best moves: enter-push c3 W
+ 21 elephants W3    played rotate b3 S        n=23 best= 1 [W3x1 W5x1 Dx1 L30x1 L26x1 L22x1 L18x1 L16x1 L6x2 L4x2 L2x11]
+      best moves: rotate b3 S
+ 22 rhinos    L2    played enter-push a1 E    n=32 best=31 [L2x31 L1x1]
+ 23 elephants W1    played push b1 E          n=23 best= 1 [W1x1 W3x2 W5x2 W7x2 W19x2 W21x1 L58x1 L20x1 L14x2 L6x2 L4x1 L2x6]
+      best moves: push b1 E
+
+== replies to b1 N
+position .n..#....  index 43069063  value L22
+  enter a1 N             L4
+  enter a1 E             L4
+  enter a1 S             L4
+  enter a1 W             L4
+  enter-push b1 N        L2
+  enter c1 N             L4
+  enter c1 E             L4
+  enter c1 S             L4
+  enter c1 W             L4
+  enter a2 N             L6
+  enter a2 E             L4
+  enter a2 S             L4
+  enter a2 W             L4
+  enter c2 N             L6
+  enter c2 E             L4
+  enter c2 S             L4
+  enter c2 W             L4
+  enter a3 N             L12
+  enter a3 E             L22
+  enter a3 S             L12
+  enter a3 W             L4
+  enter b3 N             L4
+  enter b3 E             L4
+  enter b3 S             L4
+  enter b3 W             L4
+  enter c3 N             L12
+  enter c3 E             L4
+  enter c3 S             L12
+  enter c3 W             L22
+== b3 S refutation
+position .N..#..s.  index 43091269  value W3
+  enter a1 N             W37
+  enter a1 E             L24
+  enter a1 S             L24
+  enter a1 W             L4
+  enter-push b1 N        W3
+  enter c1 N             W37
+  enter c1 E             L4
+  enter c1 S             L24
+  enter c1 W             L24
+  enter a2 N             L4
+  enter a2 E             L4
+  enter a2 S             L6
+  enter a2 W             L4
+  enter c2 N             L4
+  enter c2 E             L4
+  enter c2 S             L6
+  enter c2 W             L4
+  enter a3 N             L4
+  enter a3 E             L4
+  enter a3 S             L4
+  enter a3 W             L4
+  enter-push b3 S        L2
+  enter c3 N             L4
+  enter c3 E             L4
+  enter c3 S             L4
+  enter c3 W             L4
+  move b1-c1 N           L12
+  move b1-c1 E           L4
+  move b1-c1 S           L12
+  move b1-c1 W           L22
+  move b1-a1 N           L12
+  move b1-a1 E           L22
+  move b1-a1 S           L12
+  move b1-a1 W           L4
+  rotate b1 E            L4
+  rotate b1 S            L4
+  rotate b1 W            L4
+  exit b1                L4
+  1 elephants W3     enter-push b1 N        .N..N..#.
+  2 rhinos   L2     enter a1 N             nN..N..#.
+  3 elephants W1     enter-push b1 N        (rock out, mover wins)

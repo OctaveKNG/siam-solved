@@ -1,0 +1,150 @@
+  1 elephants D      enter a1 N             N...#....
+  2 rhinos   D      enter b1 N             Nn..#....
+  3 elephants D      enter a2 E             Nn.E#....
+  4 rhinos   D      enter c1 N             NnnE#....
+  5 elephants D      enter a3 E             NnnE#.E..
+  6 rhinos   D      enter c2 W             NnnE#wE..
+  7 elephants D      enter b3 S             NnnE#wES.
+  8 rhinos   D      enter c3 N             NnnE#wESn
+  9 elephants D      rotate a1 E            EnnE#wESn
+ 10 rhinos   D      rotate c1 W            EnwE#wESn
+ 11 elephants D      rotate a1 N            NnwE#wESn
+ 12 rhinos   D      rotate c1 N            NnnE#wESn
+ 13 elephants D      rotate a1 E            EnnE#wESn
+ 14 rhinos   D      rotate c1 W            EnwE#wESn
+ 15 elephants D      rotate a1 N            NnwE#wESn
+ 16 rhinos   D      rotate c1 N            NnnE#wESn
+ 17 elephants D      rotate a1 E            EnnE#wESn
+ 18 rhinos   D      rotate c1 W            EnwE#wESn
+ 19 elephants D      rotate a1 N            NnwE#wESn
+ 20 rhinos   D      rotate c1 N            NnnE#wESn
+ 21 elephants D      rotate a1 E            EnnE#wESn
+ 22 rhinos   D      rotate c1 W            EnwE#wESn
+ 23 elephants D      rotate a1 N            NnwE#wESn
+ 24 rhinos   D      rotate c1 N            NnnE#wESn
+ 25 elephants D      rotate a1 E            EnnE#wESn
+ 26 rhinos   D      rotate c1 W            EnwE#wESn
+ 27 elephants D      rotate a1 N            NnwE#wESn
+ 28 rhinos   D      rotate c1 N            NnnE#wESn
+ 29 elephants D      rotate a1 E            EnnE#wESn
+ 30 rhinos   D      rotate c1 W            EnwE#wESn
+ 31 elephants D      rotate a1 N            NnwE#wESn
+ 32 rhinos   D      rotate c1 N            NnnE#wESn
+ 33 elephants D      rotate a1 E            EnnE#wESn
+ 34 rhinos   D      rotate c1 W            EnwE#wESn
+ 35 elephants D      rotate a1 N            NnwE#wESn
+ 36 rhinos   D      rotate c1 N            NnnE#wESn
+ 37 elephants D      rotate a1 E            EnnE#wESn
+ 38 rhinos   D      rotate c1 W            EnwE#wESn
+ 39 elephants D      rotate a1 N            NnwE#wESn
+ 40 rhinos   D      rotate c1 N            NnnE#wESn
+ 41 elephants D      rotate a1 E            EnnE#wESn
+ 42 rhinos   D      rotate c1 W            EnwE#wESn
+ 43 elephants D      rotate a1 N            NnwE#wESn
+ 44 rhinos   D      rotate c1 N            NnnE#wESn
+ 45 elephants D      rotate a1 E            EnnE#wESn
+ 46 rhinos   D      rotate c1 W            EnwE#wESn
+ 47 elephants D      rotate a1 N            NnwE#wESn
+ 48 rhinos   D      rotate c1 N            NnnE#wESn
+ 49 elephants D      rotate a1 E            EnnE#wESn
+ 50 rhinos   D      rotate c1 W            EnwE#wESn
+ 51 elephants D      rotate a1 N            NnwE#wESn
+ 52 rhinos   D      rotate c1 N            NnnE#wESn
+ 53 elephants D      rotate a1 E            EnnE#wESn
+ 54 rhinos   D      rotate c1 W            EnwE#wESn
+ 55 elephants D      rotate a1 N            NnwE#wESn
+ 56 rhinos   D      rotate c1 N            NnnE#wESn
+ 57 elephants D      rotate a1 E            EnnE#wESn
+ 58 rhinos   D      rotate c1 W            EnwE#wESn
+ 59 elephants D      rotate a1 N            NnwE#wESn
+ 60 rhinos   D      rotate c1 N            NnnE#wESn
+ 61 elephants D      rotate a1 E            EnnE#wESn
+ 62 rhinos   D      rotate c1 W            EnwE#wESn
+ 63 elephants D      rotate a1 N            NnwE#wESn
+ 64 rhinos   D      rotate c1 N            NnnE#wESn
+ 65 elephants D      rotate a1 E            EnnE#wESn
+ 66 rhinos   D      rotate c1 W            EnwE#wESn
+ 67 elephants D      rotate a1 N            NnwE#wESn
+ 68 rhinos   D      rotate c1 N            NnnE#wESn
+ 69 elephants D      rotate a1 E            EnnE#wESn
+ 70 rhinos   D      rotate c1 W            EnwE#wESn
+ 71 elephants D      rotate a1 N            NnwE#wESn
+ 72 rhinos   D      rotate c1 N            NnnE#wESn
+ 73 elephants D      rotate a1 E            EnnE#wESn
+ 74 rhinos   D      rotate c1 W            EnwE#wESn
+ 75 elephants D      rotate a1 N            NnwE#wESn
+ 76 rhinos   D      rotate c1 N            NnnE#wESn
+ 77 elephants D      rotate a1 E            EnnE#wESn
+ 78 rhinos   D      rotate c1 W            EnwE#wESn
+ 79 elephants D      rotate a1 N            NnwE#wESn
+ 80 rhinos   D      rotate c1 N            NnnE#wESn
+ 81 elephants D      rotate a1 E            EnnE#wESn
+ 82 rhinos   D      rotate c1 W            EnwE#wESn
+ 83 elephants D      rotate a1 N            NnwE#wESn
+ 84 rhinos   D      rotate c1 N            NnnE#wESn
+ 85 elephants D      rotate a1 E            EnnE#wESn
+ 86 rhinos   D      rotate c1 W            EnwE#wESn
+ 87 elephants D      rotate a1 N            NnwE#wESn
+ 88 rhinos   D      rotate c1 N            NnnE#wESn
+ 89 elephants D      rotate a1 E            EnnE#wESn
+ 90 rhinos   D      rotate c1 W            EnwE#wESn
+ 91 elephants D      rotate a1 N            NnwE#wESn
+ 92 rhinos   D      rotate c1 N            NnnE#wESn
+ 93 elephants D      rotate a1 E            EnnE#wESn
+ 94 rhinos   D      rotate c1 W            EnwE#wESn
+ 95 elephants D      rotate a1 N            NnwE#wESn
+ 96 rhinos   D      rotate c1 N            NnnE#wESn
+ 97 elephants D      rotate a1 E            EnnE#wESn
+ 98 rhinos   D      rotate c1 W            EnwE#wESn
+ 99 elephants D      rotate a1 N            NnwE#wESn
+100 rhinos   D      rotate c1 N            NnnE#wESn
+101 elephants D      rotate a1 E            EnnE#wESn
+102 rhinos   D      rotate c1 W            EnwE#wESn
+103 elephants D      rotate a1 N            NnwE#wESn
+104 rhinos   D      rotate c1 N            NnnE#wESn
+105 elephants D      rotate a1 E            EnnE#wESn
+106 rhinos   D      rotate c1 W            EnwE#wESn
+107 elephants D      rotate a1 N            NnwE#wESn
+108 rhinos   D      rotate c1 N            NnnE#wESn
+109 elephants D      rotate a1 E            EnnE#wESn
+110 rhinos   D      rotate c1 W            EnwE#wESn
+111 elephants D      rotate a1 N            NnwE#wESn
+112 rhinos   D      rotate c1 N            NnnE#wESn
+113 elephants D      rotate a1 E            EnnE#wESn
+114 rhinos   D      rotate c1 W            EnwE#wESn
+115 elephants D      rotate a1 N            NnwE#wESn
+116 rhinos   D      rotate c1 N            NnnE#wESn
+117 elephants D      rotate a1 E            EnnE#wESn
+118 rhinos   D      rotate c1 W            EnwE#wESn
+119 elephants D      rotate a1 N            NnwE#wESn
+120 rhinos   D      rotate c1 N            NnnE#wESn
+121 elephants D      rotate a1 E            EnnE#wESn
+122 rhinos   D      rotate c1 W            EnwE#wESn
+123 elephants D      rotate a1 N            NnwE#wESn
+124 rhinos   D      rotate c1 N            NnnE#wESn
+125 elephants D      rotate a1 E            EnnE#wESn
+126 rhinos   D      rotate c1 W            EnwE#wESn
+127 elephants D      rotate a1 N            NnwE#wESn
+128 rhinos   D      rotate c1 N            NnnE#wESn
+129 elephants D      rotate a1 E            EnnE#wESn
+130 rhinos   D      rotate c1 W            EnwE#wESn
+131 elephants D      rotate a1 N            NnwE#wESn
+132 rhinos   D      rotate c1 N            NnnE#wESn
+133 elephants D      rotate a1 E            EnnE#wESn
+134 rhinos   D      rotate c1 W            EnwE#wESn
+135 elephants D      rotate a1 N            NnwE#wESn
+136 rhinos   D      rotate c1 N            NnnE#wESn
+137 elephants D      rotate a1 E            EnnE#wESn
+138 rhinos   D      rotate c1 W            EnwE#wESn
+139 elephants D      rotate a1 N            NnwE#wESn
+140 rhinos   D      rotate c1 N            NnnE#wESn
+141 elephants D      rotate a1 E            EnnE#wESn
+142 rhinos   D      rotate c1 W            EnwE#wESn
+143 elephants D      rotate a1 N            NnwE#wESn
+144 rhinos   D      rotate c1 N            NnnE#wESn
+145 elephants D      rotate a1 E            EnnE#wESn
+146 rhinos   D      rotate c1 W            EnwE#wESn
+147 elephants D      rotate a1 N            NnwE#wESn
+148 rhinos   D      rotate c1 N            NnnE#wESn
+149 elephants D      rotate a1 E            EnnE#wESn
+150 rhinos   D      rotate c1 W            EnwE#wESn

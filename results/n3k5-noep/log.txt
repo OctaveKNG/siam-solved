@@ -1,0 +1,48 @@
+[2026-12-19 19:24:41] === job n3k5-noep: N=3 rocks=1 animals per side=5 variant=noep; threads 28; stop at none
+[2026-12-19 19:24:41] machine: M1, 28 logical CPUs, 62.2 GB RAM
+[2026-12-19 19:24:43] slots 107611587; table 215 MB (2 byte(s) per slot); 52 GB RAM available
+[2026-12-19 19:24:43] selftest: out-of-range 0, decode-roundtrip 0, symmetry-invariance 0 ; valid slots 0 of 107611587
+[2026-12-19 19:24:43] bench: 20000 positions, 22.37 moves each, 3.519 us per position (1 thread), checksum 51572
+[2026-12-19 19:24:43] rough time of one full pass: 0.0 h with 28 threads (a full solve takes several times that)
+[2026-12-19 19:24:43] solving from scratch
+slots 107611587, valid classes 40365073 (1.3 s)
+pass 1: +8056980 wins, +0 losses, anomalies 0 (3.3 s)
+pass 2: +0 wins, +4767855 losses, anomalies 0 (2.9 s)
+pass 3: +14719471 wins, +0 losses, anomalies 0 (2.7 s)
+pass 4: +0 wins, +2895486 losses, anomalies 0 (1.5 s)
+pass 5: +1502815 wins, +0 losses, anomalies 0 (1.3 s)
+pass 6: +0 wins, +2335694 losses, anomalies 0 (1.1 s)
+pass 7: +1291035 wins, +0 losses, anomalies 0 (0.9 s)
+pass 8: +0 wins, +970769 losses, anomalies 0 (0.7 s)
+pass 9: +586560 wins, +0 losses, anomalies 0 (0.7 s)
+pass 10: +0 wins, +450148 losses, anomalies 0 (0.5 s)
+pass 11: +363091 wins, +0 losses, anomalies 0 (0.5 s)
+pass 12: +0 wins, +313941 losses, anomalies 0 (0.4 s)
+pass 13: +250284 wins, +0 losses, anomalies 0 (0.4 s)
+pass 14: +0 wins, +242702 losses, anomalies 0 (0.4 s)
+pass 15: +205048 wins, +0 losses, anomalies 0 (0.3 s)
+pass 16: +0 wins, +158276 losses, anomalies 0 (0.3 s)
+pass 17: +104910 wins, +0 losses, anomalies 0 (0.2 s)
+pass 18: +0 wins, +88068 losses, anomalies 0 (0.2 s)
+pass 19: +71226 wins, +0 losses, anomalies 0 (0.2 s)
+pass 20: +0 wins, +73922 losses, anomalies 0 (0.2 s)
+pass 21: +51889 wins, +0 losses, anomalies 0 (0.2 s)
+pass 22: +0 wins, +38145 losses, anomalies 0 (0.2 s)
+pass 23: +32336 wins, +0 losses, anomalies 0 (0.2 s)
+pass 24: +0 wins, +19691 losses, anomalies 0 (0.2 s)
+pass 25: +17720 wins, +0 losses, anomalies 0 (0.2 s)
+pass 26: +0 wins, +19015 losses, anomalies 0 (0.2 s)
+pass 27: +17442 wins, +0 losses, anomalies 0 (0.2 s)
+pass 28: +0 wins, +16332 losses, anomalies 0 (0.2 s)
+pass 29: +11357 wins, +0 losses, anomalies 0 (0.1 s)
+pass 30: +0 wins, +5105 losses, anomalies 0 (0.2 s)
+pass 31: +4175 wins, +0 losses, anomalies 0 (0.2 s)
+pass 32: +0 wins, +1355 losses, anomalies 0 (0.1 s)
+pass 33: +1105 wins, +0 losses, anomalies 0 (0.2 s)
+pass 34: +0 wins, +297 losses, anomalies 0 (0.2 s)
+pass 35: +43 wins, +0 losses, anomalies 0 (0.2 s)
+pass 36: +0 wins, +6 losses, anomalies 0 (0.2 s)
+pass 37: +0 wins, +0 losses, anomalies 0 (0.2 s)
+solve time 25.1 s
+[2026-12-19 19:25:08] solved
+[2026-12-19 19:25:12] done: value of the initial position D; table MATCH: identical to the reference table; report in out/n3k5-noep/RESULT.txt

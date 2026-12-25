@@ -1,0 +1,116 @@
+STATUS: DONE
+job test: N=5, rocks=3, animals per side=1; machine M4, 28 threads; 2 byte(s) per slot
+VALUE OF THE INITIAL POSITION: D   (D = draw, Wd = first player wins in d plies, Ld = loses)
+
+--- verification
+verify: valid 2176959  win 1383656  loss 532133  draw 261170  errors 0
+moves per position: mean 14.928 max 64 ; longest win 31 plies, longest loss 30 plies
+
+--- independent cross-check (Python reference rules, 300 random positions)
+crosscheck: 241 agree, 0 disagree, 59 skipped (distance > 7); draws checked to 5 plies; 1 s
+
+--- solve passes
+slots 2414511, valid classes 2176959 (0.0 s)
+pass 1: +54957 wins, +0 losses, anomalies 0 (0.1 s)
+pass 2: +0 wins, +50857 losses, anomalies 0 (0.1 s)
+pass 3: +556963 wins, +0 losses, anomalies 0 (0.1 s)
+pass 4: +0 wins, +244393 losses, anomalies 0 (0.1 s)
+pass 5: +436632 wins, +0 losses, anomalies 0 (0.1 s)
+pass 6: +0 wins, +69414 losses, anomalies 0 (0.0 s)
+pass 7: +88353 wins, +0 losses, anomalies 0 (0.0 s)
+pass 8: +0 wins, +63197 losses, anomalies 0 (0.0 s)
+pass 9: +85489 wins, +0 losses, anomalies 0 (0.0 s)
+pass 10: +0 wins, +49304 losses, anomalies 0 (0.0 s)
+pass 11: +67271 wins, +0 losses, anomalies 0 (0.0 s)
+pass 12: +0 wins, +17925 losses, anomalies 0 (0.0 s)
+pass 13: +36647 wins, +0 losses, anomalies 0 (0.0 s)
+pass 14: +0 wins, +8090 losses, anomalies 0 (0.0 s)
+pass 15: +10022 wins, +0 losses, anomalies 0 (0.0 s)
+pass 16: +0 wins, +9134 losses, anomalies 0 (0.0 s)
+pass 17: +20707 wins, +0 losses, anomalies 0 (0.0 s)
+pass 18: +0 wins, +8145 losses, anomalies 0 (0.0 s)
+pass 19: +10408 wins, +0 losses, anomalies 0 (0.0 s)
+pass 20: +0 wins, +4786 losses, anomalies 0 (0.0 s)
+pass 21: +7135 wins, +0 losses, anomalies 0 (0.0 s)
+pass 22: +0 wins, +2824 losses, anomalies 0 (0.0 s)
+pass 23: +3032 wins, +0 losses, anomalies 0 (0.0 s)
+pass 24: +0 wins, +951 losses, anomalies 0 (0.0 s)
+pass 25: +1591 wins, +0 losses, anomalies 0 (0.0 s)
+pass 26: +0 wins, +2076 losses, anomalies 0 (0.0 s)
+pass 27: +4144 wins, +0 losses, anomalies 0 (0.0 s)
+pass 28: +0 wins, +925 losses, anomalies 0 (0.0 s)
+pass 29: +289 wins, +0 losses, anomalies 0 (0.0 s)
+pass 30: +0 wins, +112 losses, anomalies 0 (0.0 s)
+pass 31: +16 wins, +0 losses, anomalies 0 (0.0 s)
+pass 32: +0 wins, +0 losses, anomalies 0 (0.0 s)
+solve time 1.0 s
+
+--- value of every first move
+position ...........###...........  index 1445679  value D
+  enter a1 N             D
+  enter a1 E             D
+  enter a1 S             D
+  enter a1 W             D
+  enter b1 N             D
+  enter b1 E             D
+  enter b1 S             D
+  enter b1 W             D
+  enter c1 N             D
+  enter c1 E             D
+  enter c1 S             D
+  enter c1 W             D
+  enter d1 N             D
+  enter d1 E             D
+  enter d1 S             D
+  enter d1 W             D
+  enter e1 N             D
+  enter e1 E             D
+  enter e1 S             D
+  enter e1 W             D
+  enter a2 N             D
+  enter a2 E             D
+  enter a2 S             D
+  enter a2 W             D
+  enter e2 N             D
+  enter e2 E             D
+  enter e2 S             D
+  enter e2 W             D
+  enter a3 N             D
+  enter a3 E             D
+  enter a3 S             D
+  enter a3 W             D
+  enter e3 N             D
+  enter e3 E             D
+  enter e3 S             D
+  enter e3 W             D
+  enter a4 N             D
+  enter a4 E             D
+  enter a4 S             D
+  enter a4 W             D
+  enter e4 N             D
+  enter e4 E             D
+  enter e4 S             D
+  enter e4 W             D
+  enter a5 N             D
+  enter a5 E             D
+  enter a5 S             D
+  enter a5 W             D
+  enter b5 N             D
+  enter b5 E             D
+  enter b5 S             D
+  enter b5 W             D
+  enter c5 N             D
+  enter c5 E             D
+  enter c5 S             D
+  enter c5 W             D
+  enter d5 N             D
+  enter d5 E             D
+  enter d5 S             D
+  enter d5 W             D
+  enter e5 N             D
+  enter e5 E             D
+  enter e5 S             D
+  enter e5 W             D
+
+--- table sha256: 0fa92bea66afb8c64213361f7804128f64085e3f7be283dba9270abb47c5e804
+TEST: PASSED

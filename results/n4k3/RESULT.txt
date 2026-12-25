@@ -1,0 +1,149 @@
+STATUS: DONE
+job n4k3: N=4, rocks=2, animals per side=3; machine M5, 28 threads; 2 byte(s) per slot
+VALUE OF THE INITIAL POSITION: D   (D = draw, Wd = first player wins in d plies, Ld = loses)
+
+--- verification
+verify: valid 4361802657  win 2977313343  loss 990936310  draw 393553004  errors 0
+moves per position: mean 33.306 max 82 ; longest win 81 plies, longest loss 80 plies
+
+--- independent cross-check (Python reference rules, 300 random positions)
+crosscheck: 257 agree, 0 disagree, 43 skipped (distance > 7); draws checked to 5 plies; 19 s
+
+--- solve passes
+slots 6106518789, valid classes 4361802657 (41.7 s)
+pass 1: +498324809 wins, +0 losses, anomalies 0 (391.3 s)
+pass 2: +0 wins, +333490609 losses, anomalies 0 (358.4 s)
+pass 3: +1912497007 wins, +0 losses, anomalies 0 (325.7 s)
+pass 4: +0 wins, +249235642 losses, anomalies 0 (146.7 s)
+pass 5: +179765777 wins, +0 losses, anomalies 0 (126.0 s)
+pass 6: +0 wins, +142705302 losses, anomalies 0 (108.9 s)
+pass 7: +109029377 wins, +0 losses, anomalies 0 (97.0 s)
+pass 8: +0 wins, +91916970 losses, anomalies 0 (86.8 s)
+pass 9: +79270740 wins, +0 losses, anomalies 0 (79.3 s)
+pass 10: +0 wins, +44325400 losses, anomalies 0 (72.1 s)
+pass 11: +46051046 wins, +0 losses, anomalies 0 (73.8 s)
+pass 12: +0 wins, +30954669 losses, anomalies 0 (63.7 s)
+pass 13: +36079506 wins, +0 losses, anomalies 0 (61.2 s)
+pass 14: +0 wins, +21883907 losses, anomalies 0 (57.8 s)
+pass 15: +25488090 wins, +0 losses, anomalies 0 (56.1 s)
+pass 16: +0 wins, +16586244 losses, anomalies 0 (53.7 s)
+pass 17: +19272389 wins, +0 losses, anomalies 0 (52.6 s)
+pass 18: +0 wins, +11921914 losses, anomalies 0 (50.7 s)
+pass 19: +14650045 wins, +0 losses, anomalies 0 (49.0 s)
+pass 20: +0 wins, +9495711 losses, anomalies 0 (47.8 s)
+pass 21: +11796543 wins, +0 losses, anomalies 0 (46.6 s)
+pass 22: +0 wins, +7539132 losses, anomalies 0 (45.9 s)
+pass 23: +8745497 wins, +0 losses, anomalies 0 (44.9 s)
+pass 24: +0 wins, +6287750 losses, anomalies 0 (44.1 s)
+pass 25: +7509115 wins, +0 losses, anomalies 0 (43.5 s)
+pass 26: +0 wins, +5014632 losses, anomalies 0 (42.6 s)
+pass 27: +6190161 wins, +0 losses, anomalies 0 (42.2 s)
+pass 28: +0 wins, +3860306 losses, anomalies 0 (41.6 s)
+pass 29: +4568778 wins, +0 losses, anomalies 0 (41.2 s)
+pass 30: +0 wins, +3148271 losses, anomalies 0 (40.8 s)
+pass 31: +3566407 wins, +0 losses, anomalies 0 (40.5 s)
+pass 32: +0 wins, +2268252 losses, anomalies 0 (40.2 s)
+pass 33: +2863615 wins, +0 losses, anomalies 0 (40.0 s)
+pass 34: +0 wins, +1881726 losses, anomalies 0 (39.7 s)
+pass 35: +2142167 wins, +0 losses, anomalies 0 (39.6 s)
+pass 36: +0 wins, +1530765 losses, anomalies 0 (39.4 s)
+pass 37: +2195281 wins, +0 losses, anomalies 0 (39.2 s)
+pass 38: +0 wins, +1693001 losses, anomalies 0 (39.1 s)
+pass 39: +1476610 wins, +0 losses, anomalies 0 (39.0 s)
+pass 40: +0 wins, +840618 losses, anomalies 0 (39.3 s)
+pass 41: +1067172 wins, +0 losses, anomalies 0 (39.2 s)
+pass 42: +0 wins, +693597 losses, anomalies 0 (39.0 s)
+pass 43: +967712 wins, +0 losses, anomalies 0 (39.0 s)
+pass 44: +0 wins, +707306 losses, anomalies 0 (39.2 s)
+pass 45: +777370 wins, +0 losses, anomalies 0 (38.5 s)
+pass 46: +0 wins, +584683 losses, anomalies 0 (38.4 s)
+pass 47: +657369 wins, +0 losses, anomalies 0 (38.3 s)
+pass 48: +0 wins, +543362 losses, anomalies 0 (38.3 s)
+pass 49: +524193 wins, +0 losses, anomalies 0 (38.3 s)
+pass 50: +0 wins, +440665 losses, anomalies 0 (38.2 s)
+pass 51: +385707 wins, +0 losses, anomalies 0 (38.4 s)
+pass 52: +0 wins, +246195 losses, anomalies 0 (38.2 s)
+pass 53: +302511 wins, +0 losses, anomalies 0 (38.2 s)
+pass 54: +0 wins, +211336 losses, anomalies 0 (38.2 s)
+pass 55: +262441 wins, +0 losses, anomalies 0 (38.2 s)
+pass 56: +0 wins, +171278 losses, anomalies 0 (38.1 s)
+pass 57: +198064 wins, +0 losses, anomalies 0 (38.1 s)
+pass 58: +0 wins, +172708 losses, anomalies 0 (38.1 s)
+pass 59: +198332 wins, +0 losses, anomalies 0 (38.1 s)
+pass 60: +0 wins, +196966 losses, anomalies 0 (38.1 s)
+pass 61: +179162 wins, +0 losses, anomalies 0 (38.0 s)
+pass 62: +0 wins, +156198 losses, anomalies 0 (37.9 s)
+pass 63: +103804 wins, +0 losses, anomalies 0 (37.9 s)
+pass 64: +0 wins, +95980 losses, anomalies 0 (37.9 s)
+pass 65: +60058 wins, +0 losses, anomalies 0 (37.9 s)
+pass 66: +0 wins, +46960 losses, anomalies 0 (37.9 s)
+pass 67: +42561 wins, +0 losses, anomalies 0 (37.9 s)
+pass 68: +0 wins, +22345 losses, anomalies 0 (37.9 s)
+pass 69: +34120 wins, +0 losses, anomalies 0 (37.9 s)
+pass 70: +0 wins, +24379 losses, anomalies 0 (37.9 s)
+pass 71: +47796 wins, +0 losses, anomalies 0 (37.9 s)
+pass 72: +0 wins, +19966 losses, anomalies 0 (37.9 s)
+pass 73: +13637 wins, +0 losses, anomalies 0 (37.9 s)
+pass 74: +0 wins, +14196 losses, anomalies 0 (38.1 s)
+pass 75: +6155 wins, +0 losses, anomalies 0 (37.8 s)
+pass 76: +0 wins, +5802 losses, anomalies 0 (37.6 s)
+pass 77: +426 wins, +0 losses, anomalies 0 (38.0 s)
+pass 78: +0 wins, +1367 losses, anomalies 0 (37.9 s)
+pass 79: +1777 wins, +0 losses, anomalies 0 (37.9 s)
+pass 80: +0 wins, +200 losses, anomalies 0 (37.9 s)
+pass 81: +16 wins, +0 losses, anomalies 0 (37.9 s)
+pass 82: +0 wins, +0 losses, anomalies 0 (38.0 s)
+solve time 5081.6 s
+
+--- value of every first move
+position .........##.....  index 3489439308  value D
+  enter a1 N             D
+  enter a1 E             D
+  enter a1 S             D
+  enter a1 W             D
+  enter b1 N             D
+  enter b1 E             D
+  enter b1 S             D
+  enter b1 W             D
+  enter c1 N             D
+  enter c1 E             D
+  enter c1 S             D
+  enter c1 W             D
+  enter d1 N             D
+  enter d1 E             D
+  enter d1 S             D
+  enter d1 W             D
+  enter a2 N             D
+  enter a2 E             D
+  enter a2 S             D
+  enter a2 W             D
+  enter d2 N             D
+  enter d2 E             D
+  enter d2 S             D
+  enter d2 W             D
+  enter a3 N             D
+  enter a3 E             D
+  enter a3 S             D
+  enter a3 W             D
+  enter d3 N             D
+  enter d3 E             D
+  enter d3 S             D
+  enter d3 W             D
+  enter a4 N             L26
+  enter a4 E             L40
+  enter a4 S             L24
+  enter a4 W             L24
+  enter b4 N             D
+  enter b4 E             D
+  enter b4 S             D
+  enter b4 W             D
+  enter c4 N             D
+  enter c4 E             D
+  enter c4 S             D
+  enter c4 W             D
+  enter d4 N             L26
+  enter d4 E             L24
+  enter d4 S             L24
+  enter d4 W             L40
+
+--- table sha256: cd33456470927686661b26c46a3b01f6a6ee2803872c8207f8e1ae03b7275f6a

@@ -1,0 +1,108 @@
+step 0 on M1, 8 threads, 2026-12-20 03:58:04
+ok    n3k1 symmetric table = reference
+ok    n3k1 none consistency pass: 0 errors
+ok    n3k1 none: half 0 = symmetric table
+ok    n3k1 none: half 1 = symmetric table
+      asym_check Siam(3,1) mask none: python 17298 states (D to move: W 4064 L 468 D 4117; A to move: W 4064 L 468 D 4117); C 2190 classes, 2190 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k1 none equal to the Python analysis
+ok    n3k1 M1 consistency pass: 0 errors
+      asym_check Siam(3,1) mask M1: python 17298 states (D to move: W 0 L 8201 D 448; A to move: W 8544 L 0 D 105); C 2190 classes, 2190 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k1 M1 equal to the Python analysis
+ok    n3k1 M2a consistency pass: 0 errors
+      asym_check Siam(3,1) mask M2a: python 17298 states (D to move: W 4064 L 468 D 4117; A to move: W 4064 L 468 D 4117); C 2190 classes, 2190 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k1 M2a equal to the Python analysis
+ok    n3k1 M2b consistency pass: 0 errors
+      asym_check Siam(3,1) mask M2b: python 17298 states (D to move: W 0 L 8205 D 444; A to move: W 8544 L 0 D 105); C 2190 classes, 2190 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k1 M2b equal to the Python analysis
+ok    n3k1 M4a consistency pass: 0 errors
+      asym_check Siam(3,1) mask M4a: python 17298 states (D to move: W 4064 L 468 D 4117; A to move: W 4064 L 468 D 4117); C 2190 classes, 2190 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k1 M4a equal to the Python analysis
+ok    n3k1 M4b consistency pass: 0 errors
+      asym_check Siam(3,1) mask M4b: python 17298 states (D to move: W 4064 L 468 D 4117; A to move: W 4064 L 468 D 4117); C 2190 classes, 2190 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k1 M4b equal to the Python analysis
+ok    n3k2 symmetric table = reference
+ok    n3k2 none consistency pass: 0 errors
+ok    n3k2 none: half 0 = symmetric table
+ok    n3k2 none: half 1 = symmetric table
+      asym_check Siam(3,2) mask none: python 2355858 states (D to move: W 767728 L 169784 D 240417; A to move: W 767728 L 169784 D 240417); C 295226 classes, 295226 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k2 none equal to the Python analysis
+ok    n3k2 M1 consistency pass: 0 errors
+      asym_check Siam(3,2) mask M1: python 2355858 states (D to move: W 0 L 1177929 D 0; A to move: W 1177929 L 0 D 0); C 295226 classes, 295226 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k2 M1 equal to the Python analysis
+ok    n3k2 M2a consistency pass: 0 errors
+      asym_check Siam(3,2) mask M2a: python 2355858 states (D to move: W 766416 L 234392 D 177121; A to move: W 818995 L 169424 D 189510); C 295226 classes, 295226 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k2 M2a equal to the Python analysis
+ok    n3k2 M2b consistency pass: 0 errors
+      asym_check Siam(3,2) mask M2b: python 2355858 states (D to move: W 0 L 1177929 D 0; A to move: W 1177929 L 0 D 0); C 295226 classes, 295226 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k2 M2b equal to the Python analysis
+ok    n3k2 M4a consistency pass: 0 errors
+      asym_check Siam(3,2) mask M4a: python 2355858 states (D to move: W 761628 L 181340 D 234961; A to move: W 775244 L 168068 D 234617); C 295226 classes, 295226 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k2 M4a equal to the Python analysis
+ok    n3k2 M4b consistency pass: 0 errors
+      asym_check Siam(3,2) mask M4b: python 2355858 states (D to move: W 764108 L 181340 D 232481; A to move: W 775244 L 169104 D 233581); C 295226 classes, 295226 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n3k2 M4b equal to the Python analysis
+ok    n4k1 symmetric table = reference
+ok    n4k1 none consistency pass: 0 errors
+ok    n4k1 none: half 0 = symmetric table
+ok    n4k1 none: half 1 = symmetric table
+      asym_check Siam(4,1) mask none: python 726000 states (D to move: W 219234 L 76736 D 67030; A to move: W 219234 L 76736 D 67030); C 90762 classes, 90762 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n4k1 none equal to the Python analysis
+ok    n4k1 M1 consistency pass: 0 errors
+      asym_check Siam(4,1) mask M1: python 726000 states (D to move: W 0 L 314060 D 48940; A to move: W 331780 L 0 D 31220); C 90762 classes, 90762 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n4k1 M1 equal to the Python analysis
+ok    n4k1 M2a consistency pass: 0 errors
+      asym_check Siam(4,1) mask M2a: python 726000 states (D to move: W 218946 L 81852 D 62202; A to move: W 229146 L 76720 D 57134); C 90762 classes, 90762 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n4k1 M2a equal to the Python analysis
+ok    n4k1 M2b consistency pass: 0 errors
+      asym_check Siam(4,1) mask M2b: python 726000 states (D to move: W 0 L 326948 D 36052; A to move: W 342116 L 0 D 20884); C 90762 classes, 90762 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n4k1 M2b equal to the Python analysis
+ok    n4k1 M4a consistency pass: 0 errors
+      asym_check Siam(4,1) mask M4a: python 726000 states (D to move: W 219234 L 76736 D 67030; A to move: W 219234 L 76736 D 67030); C 90762 classes, 90762 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n4k1 M4a equal to the Python analysis
+ok    n4k1 M4b consistency pass: 0 errors
+      asym_check Siam(4,1) mask M4b: python 726000 states (D to move: W 219234 L 76736 D 67030; A to move: W 219234 L 76736 D 67030); C 90762 classes, 90762 identical values and depths, 0 different; 0 values changed by a symmetry
+ok    n4k1 M4b equal to the Python analysis
+ok    n5k1 symmetric table = reference
+ok    n5k1 none consistency pass: 0 errors
+ok    n5k1 none: half 0 = symmetric table
+ok    n5k1 none: half 1 = symmetric table
+ok    n5k1 M1 consistency pass: 0 errors
+ok    n5k1 M2a consistency pass: 0 errors
+ok    n5k1 M2b consistency pass: 0 errors
+ok    n5k1 M4a consistency pass: 0 errors
+ok    n5k1 M4b consistency pass: 0 errors
+      check_filters Siam(5,2) mask M1: 5000 positions, 5000 identical, 0 different; the restriction removes moves in 119 positions (120 moves)
+ok    n5k2 M1 filters identical in C and Python
+      check_filters Siam(5,5) mask M1: 2000 positions, 2000 identical, 0 different; the restriction removes moves in 130 positions (143 moves)
+ok    n5k5 M1 filters identical in C and Python
+      check_filters Siam(5,2) mask M2a: 5000 positions, 5000 identical, 0 different; the restriction removes moves in 2665 positions (4323 moves)
+ok    n5k2 M2a filters identical in C and Python
+      check_filters Siam(5,5) mask M2a: 2000 positions, 2000 identical, 0 different; the restriction removes moves in 1307 positions (2022 moves)
+ok    n5k5 M2a filters identical in C and Python
+      check_filters Siam(5,2) mask M2b: 5000 positions, 5000 identical, 0 different; the restriction removes moves in 3210 positions (7587 moves)
+ok    n5k2 M2b filters identical in C and Python
+      check_filters Siam(5,5) mask M2b: 2000 positions, 2000 identical, 0 different; the restriction removes moves in 1613 positions (3867 moves)
+ok    n5k5 M2b filters identical in C and Python
+      check_filters Siam(5,2) mask M4a: 5000 positions, 5000 identical, 0 different; the restriction removes moves in 62 positions (63 moves)
+ok    n5k2 M4a filters identical in C and Python
+      check_filters Siam(5,5) mask M4a: 2000 positions, 2000 identical, 0 different; the restriction removes moves in 282 positions (319 moves)
+ok    n5k5 M4a filters identical in C and Python
+      check_filters Siam(5,2) mask M4b: 5000 positions, 5000 identical, 0 different; the restriction removes moves in 57 positions (58 moves)
+ok    n5k2 M4b filters identical in C and Python
+      check_filters Siam(5,5) mask M4b: 2000 positions, 2000 identical, 0 different; the restriction removes moves in 270 positions (306 moves)
+ok    n5k5 M4b filters identical in C and Python
+      nomove mask M1: 3404697751 positions with D to move, 0 without an allowed move
+ok    n5k2 M1: D always has an allowed move
+      nomove mask M2a: 3404697751 positions with D to move, 0 without an allowed move
+ok    n5k2 M2a: D always has an allowed move
+      nomove mask M2b: 3404697751 positions with D to move, 0 without an allowed move
+ok    n5k2 M2b: D always has an allowed move
+      nomove mask M4a: 3404697751 positions with D to move, 0 without an allowed move
+ok    n5k2 M4a: D always has an allowed move
+      nomove mask M4b: 3404697751 positions with D to move, 0 without an allowed move
+ok    n5k2 M4b: D always has an allowed move
+STEP 0: ALL CHECKS PASSED
+
+real	17m41.493s
+user	57m14.012s
+sys	0m26.055s

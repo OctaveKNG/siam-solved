@@ -1,0 +1,95 @@
+STATUS: DONE
+job n3k4-noep: N=3, rocks=1, animals per side=4; machine M1, 28 threads; 2 byte(s) per slot
+VARIANT: NO ENTRY PUSH (no entry onto an occupied border square), for both players
+VALUE OF THE INITIAL POSITION: D   (D = draw, Wd = first player wins in d plies, Ld = loses)
+
+--- verification
+verify: valid 24232753  win 16558389  loss 6691464  draw 982900  errors 0
+moves per position: mean 22.630 max 64 ; longest win 41 plies, longest loss 40 plies
+
+--- independent cross-check (Python reference rules, 300 random positions)
+not applicable: the Python reference rules implement the full rules only
+
+--- solve passes
+slots 64603587, valid classes 24232753 (0.7 s)
+pass 1: +4623772 wins, +0 losses, anomalies 0 (1.7 s)
+pass 2: +0 wins, +2698423 losses, anomalies 0 (1.6 s)
+pass 3: +9272899 wins, +0 losses, anomalies 0 (1.4 s)
+pass 4: +0 wins, +1449036 losses, anomalies 0 (0.7 s)
+pass 5: +892587 wins, +0 losses, anomalies 0 (0.7 s)
+pass 6: +0 wins, +1306707 losses, anomalies 0 (0.6 s)
+pass 7: +760120 wins, +0 losses, anomalies 0 (0.5 s)
+pass 8: +0 wins, +609614 losses, anomalies 0 (0.4 s)
+pass 9: +364781 wins, +0 losses, anomalies 0 (0.4 s)
+pass 10: +0 wins, +225438 losses, anomalies 0 (0.3 s)
+pass 11: +186035 wins, +0 losses, anomalies 0 (0.3 s)
+pass 12: +0 wins, +117848 losses, anomalies 0 (0.3 s)
+pass 13: +129424 wins, +0 losses, anomalies 0 (0.3 s)
+pass 14: +0 wins, +64913 losses, anomalies 0 (0.3 s)
+pass 15: +81822 wins, +0 losses, anomalies 0 (0.3 s)
+pass 16: +0 wins, +48095 losses, anomalies 0 (0.3 s)
+pass 17: +52465 wins, +0 losses, anomalies 0 (0.2 s)
+pass 18: +0 wins, +37072 losses, anomalies 0 (0.3 s)
+pass 19: +58747 wins, +0 losses, anomalies 0 (0.3 s)
+pass 20: +0 wins, +40473 losses, anomalies 0 (0.2 s)
+pass 21: +40389 wins, +0 losses, anomalies 0 (0.2 s)
+pass 22: +0 wins, +20223 losses, anomalies 0 (0.2 s)
+pass 23: +25544 wins, +0 losses, anomalies 0 (0.2 s)
+pass 24: +0 wins, +19736 losses, anomalies 0 (0.2 s)
+pass 25: +24323 wins, +0 losses, anomalies 0 (0.2 s)
+pass 26: +0 wins, +22589 losses, anomalies 0 (0.2 s)
+pass 27: +18877 wins, +0 losses, anomalies 0 (0.2 s)
+pass 28: +0 wins, +15988 losses, anomalies 0 (0.2 s)
+pass 29: +12471 wins, +0 losses, anomalies 0 (0.2 s)
+pass 30: +0 wins, +6258 losses, anomalies 0 (0.2 s)
+pass 31: +6775 wins, +0 losses, anomalies 0 (0.2 s)
+pass 32: +0 wins, +3022 losses, anomalies 0 (0.2 s)
+pass 33: +2813 wins, +0 losses, anomalies 0 (0.2 s)
+pass 34: +0 wins, +3173 losses, anomalies 0 (0.2 s)
+pass 35: +2778 wins, +0 losses, anomalies 0 (0.2 s)
+pass 36: +0 wins, +2222 losses, anomalies 0 (0.2 s)
+pass 37: +1383 wins, +0 losses, anomalies 0 (0.2 s)
+pass 38: +0 wins, +572 losses, anomalies 0 (0.2 s)
+pass 39: +361 wins, +0 losses, anomalies 0 (0.2 s)
+pass 40: +0 wins, +62 losses, anomalies 0 (0.2 s)
+pass 41: +23 wins, +0 losses, anomalies 0 (0.2 s)
+pass 42: +0 wins, +0 losses, anomalies 0 (0.2 s)
+solve time 18.3 s
+
+--- value of every first move
+position ....#....  index 43069058  value D
+  enter a1 N             D
+  enter a1 E             D
+  enter a1 S             D
+  enter a1 W             D
+  enter b1 N             D
+  enter b1 E             D
+  enter b1 S             D
+  enter b1 W             D
+  enter c1 N             D
+  enter c1 E             D
+  enter c1 S             D
+  enter c1 W             D
+  enter a2 N             D
+  enter a2 E             D
+  enter a2 S             D
+  enter a2 W             D
+  enter c2 N             D
+  enter c2 E             D
+  enter c2 S             D
+  enter c2 W             D
+  enter a3 N             D
+  enter a3 E             D
+  enter a3 S             D
+  enter a3 W             D
+  enter b3 N             D
+  enter b3 E             D
+  enter b3 S             D
+  enter b3 W             D
+  enter c3 N             D
+  enter c3 E             D
+  enter c3 S             D
+  enter c3 W             D
+
+--- table sha256: 6197128a66ce5f353d1d63a39d1ec221f4d6c4efc15f528b45c666db3255f2b4
+--- reference: MATCH: identical to the reference table

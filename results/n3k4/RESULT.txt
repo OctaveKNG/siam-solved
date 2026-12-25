@@ -1,0 +1,147 @@
+STATUS: DONE
+job n3k4: N=3, rocks=1, animals per side=4; machine M1, 28 threads; 2 byte(s) per slot
+VALUE OF THE INITIAL POSITION: W23   (D = draw, Wd = first player wins in d plies, Ld = loses)
+
+--- verification
+verify: valid 24232753  win 18227372  loss 5802902  draw 202479  errors 0
+moves per position: mean 25.873 max 69 ; longest win 93 plies, longest loss 94 plies
+
+--- independent cross-check (Python reference rules, 300 random positions)
+crosscheck: 234 agree, 0 disagree, 66 skipped (distance > 7); draws checked to 5 plies; 22 s
+
+--- solve passes
+slots 64603587, valid classes 24232753 (0.7 s)
+pass 1: +6878617 wins, +0 losses, anomalies 0 (1.7 s)
+pass 2: +0 wins, +1890713 losses, anomalies 0 (1.6 s)
+pass 3: +4966046 wins, +0 losses, anomalies 0 (1.6 s)
+pass 4: +0 wins, +544787 losses, anomalies 0 (1.1 s)
+pass 5: +1578688 wins, +0 losses, anomalies 0 (1.1 s)
+pass 6: +0 wins, +539326 losses, anomalies 0 (0.9 s)
+pass 7: +1096704 wins, +0 losses, anomalies 0 (0.9 s)
+pass 8: +0 wins, +429957 losses, anomalies 0 (0.8 s)
+pass 9: +757633 wins, +0 losses, anomalies 0 (0.7 s)
+pass 10: +0 wins, +338747 losses, anomalies 0 (0.7 s)
+pass 11: +537622 wins, +0 losses, anomalies 0 (0.6 s)
+pass 12: +0 wins, +263895 losses, anomalies 0 (0.5 s)
+pass 13: +372327 wins, +0 losses, anomalies 0 (0.5 s)
+pass 14: +0 wins, +215249 losses, anomalies 0 (0.5 s)
+pass 15: +278275 wins, +0 losses, anomalies 0 (0.5 s)
+pass 16: +0 wins, +177152 losses, anomalies 0 (0.4 s)
+pass 17: +219408 wins, +0 losses, anomalies 0 (0.4 s)
+pass 18: +0 wins, +150409 losses, anomalies 0 (0.4 s)
+pass 19: +175433 wins, +0 losses, anomalies 0 (0.4 s)
+pass 20: +0 wins, +126240 losses, anomalies 0 (0.4 s)
+pass 21: +136680 wins, +0 losses, anomalies 0 (0.3 s)
+pass 22: +0 wins, +102705 losses, anomalies 0 (0.3 s)
+pass 23: +117730 wins, +0 losses, anomalies 0 (0.3 s)
+pass 24: +0 wins, +88240 losses, anomalies 0 (0.3 s)
+pass 25: +99930 wins, +0 losses, anomalies 0 (0.3 s)
+pass 26: +0 wins, +78898 losses, anomalies 0 (0.3 s)
+pass 27: +91138 wins, +0 losses, anomalies 0 (0.3 s)
+pass 28: +0 wins, +75891 losses, anomalies 0 (0.3 s)
+pass 29: +83847 wins, +0 losses, anomalies 0 (0.3 s)
+pass 30: +0 wins, +68887 losses, anomalies 0 (0.2 s)
+pass 31: +76307 wins, +0 losses, anomalies 0 (0.2 s)
+pass 32: +0 wins, +62620 losses, anomalies 0 (0.2 s)
+pass 33: +74065 wins, +0 losses, anomalies 0 (0.2 s)
+pass 34: +0 wins, +59689 losses, anomalies 0 (0.2 s)
+pass 35: +63635 wins, +0 losses, anomalies 0 (0.2 s)
+pass 36: +0 wins, +52533 losses, anomalies 0 (0.2 s)
+pass 37: +54808 wins, +0 losses, anomalies 0 (0.2 s)
+pass 38: +0 wins, +43969 losses, anomalies 0 (0.2 s)
+pass 39: +45900 wins, +0 losses, anomalies 0 (0.2 s)
+pass 40: +0 wins, +39435 losses, anomalies 0 (0.2 s)
+pass 41: +40171 wins, +0 losses, anomalies 0 (0.2 s)
+pass 42: +0 wins, +33803 losses, anomalies 0 (0.1 s)
+pass 43: +33763 wins, +0 losses, anomalies 0 (0.1 s)
+pass 44: +0 wins, +31668 losses, anomalies 0 (0.1 s)
+pass 45: +36022 wins, +0 losses, anomalies 0 (0.1 s)
+pass 46: +0 wins, +31171 losses, anomalies 0 (0.1 s)
+pass 47: +36838 wins, +0 losses, anomalies 0 (0.1 s)
+pass 48: +0 wins, +33794 losses, anomalies 0 (0.1 s)
+pass 49: +40269 wins, +0 losses, anomalies 0 (0.1 s)
+pass 50: +0 wins, +36035 losses, anomalies 0 (0.1 s)
+pass 51: +40291 wins, +0 losses, anomalies 0 (0.1 s)
+pass 52: +0 wins, +34228 losses, anomalies 0 (0.1 s)
+pass 53: +37844 wins, +0 losses, anomalies 0 (0.1 s)
+pass 54: +0 wins, +36145 losses, anomalies 0 (0.1 s)
+pass 55: +39750 wins, +0 losses, anomalies 0 (0.1 s)
+pass 56: +0 wins, +32780 losses, anomalies 0 (0.1 s)
+pass 57: +33797 wins, +0 losses, anomalies 0 (0.1 s)
+pass 58: +0 wins, +27412 losses, anomalies 0 (0.1 s)
+pass 59: +31771 wins, +0 losses, anomalies 0 (0.1 s)
+pass 60: +0 wins, +29951 losses, anomalies 0 (0.1 s)
+pass 61: +30598 wins, +0 losses, anomalies 0 (0.1 s)
+pass 62: +0 wins, +26864 losses, anomalies 0 (0.1 s)
+pass 63: +27440 wins, +0 losses, anomalies 0 (0.1 s)
+pass 64: +0 wins, +22597 losses, anomalies 0 (0.1 s)
+pass 65: +24217 wins, +0 losses, anomalies 0 (0.1 s)
+pass 66: +0 wins, +17142 losses, anomalies 0 (0.1 s)
+pass 67: +16857 wins, +0 losses, anomalies 0 (0.1 s)
+pass 68: +0 wins, +14392 losses, anomalies 0 (0.1 s)
+pass 69: +14381 wins, +0 losses, anomalies 0 (0.0 s)
+pass 70: +0 wins, +11433 losses, anomalies 0 (0.1 s)
+pass 71: +9920 wins, +0 losses, anomalies 0 (0.0 s)
+pass 72: +0 wins, +9164 losses, anomalies 0 (0.1 s)
+pass 73: +8687 wins, +0 losses, anomalies 0 (0.0 s)
+pass 74: +0 wins, +8851 losses, anomalies 0 (0.0 s)
+pass 75: +7072 wins, +0 losses, anomalies 0 (0.0 s)
+pass 76: +0 wins, +5557 losses, anomalies 0 (0.0 s)
+pass 77: +4845 wins, +0 losses, anomalies 0 (0.0 s)
+pass 78: +0 wins, +4099 losses, anomalies 0 (0.0 s)
+pass 79: +2737 wins, +0 losses, anomalies 0 (0.0 s)
+pass 80: +0 wins, +2386 losses, anomalies 0 (0.0 s)
+pass 81: +2602 wins, +0 losses, anomalies 0 (0.0 s)
+pass 82: +0 wins, +1838 losses, anomalies 0 (0.0 s)
+pass 83: +1177 wins, +0 losses, anomalies 0 (0.0 s)
+pass 84: +0 wins, +972 losses, anomalies 0 (0.0 s)
+pass 85: +840 wins, +0 losses, anomalies 0 (0.0 s)
+pass 86: +0 wins, +763 losses, anomalies 0 (0.0 s)
+pass 87: +406 wins, +0 losses, anomalies 0 (0.0 s)
+pass 88: +0 wins, +324 losses, anomalies 0 (0.0 s)
+pass 89: +179 wins, +0 losses, anomalies 0 (0.0 s)
+pass 90: +0 wins, +135 losses, anomalies 0 (0.0 s)
+pass 91: +85 wins, +0 losses, anomalies 0 (0.0 s)
+pass 92: +0 wins, +53 losses, anomalies 0 (0.0 s)
+pass 93: +20 wins, +0 losses, anomalies 0 (0.0 s)
+pass 94: +0 wins, +3 losses, anomalies 0 (0.0 s)
+pass 95: +0 wins, +0 losses, anomalies 0 (0.0 s)
+solve time 28.9 s
+
+--- value of every first move
+position ....#....  index 43069058  value W23
+  enter a1 N             D
+  enter a1 E             D
+  enter a1 S             L20
+  enter a1 W             L20
+  enter b1 N             W23
+  enter b1 E             L24
+  enter b1 S             L24
+  enter b1 W             L24
+  enter c1 N             D
+  enter c1 E             L20
+  enter c1 S             L20
+  enter c1 W             D
+  enter a2 N             L24
+  enter a2 E             W23
+  enter a2 S             L24
+  enter a2 W             L24
+  enter c2 N             L24
+  enter c2 E             L24
+  enter c2 S             L24
+  enter c2 W             W23
+  enter a3 N             L20
+  enter a3 E             D
+  enter a3 S             D
+  enter a3 W             L20
+  enter b3 N             L24
+  enter b3 E             L24
+  enter b3 S             W23
+  enter b3 W             L24
+  enter c3 N             L20
+  enter c3 E             L20
+  enter c3 S             D
+  enter c3 W             D
+
+--- table sha256: c1d5ef17be3136ad688b332003ee58bd0cd9bb958268a6b90eb7a82da54b08f7
+--- reference: MATCH: identical to the reference table

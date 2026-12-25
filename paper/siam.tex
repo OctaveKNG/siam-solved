@@ -1,0 +1,473 @@
+\documentclass[runningheads,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Solving and Explaining Small Variants of Siam},pdfauthor={Octave Koenig}}
+\urlstyle{rm}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+
+\newcommand{\Siam}[2]{\mathrm{Siam}(#1,#2)}
+
+
+\newcommand{\dirN}{0}\newcommand{\dirE}{-90}\newcommand{\dirS}{180}\newcommand{\dirW}{90}
+\newcommand{\sqshade}[3][blue!14]{\fill[#1] (#2-1,#3-1) rectangle (#2,#3);}
+\newcommand{\sgrid}{\draw[gray!60] (0,0) grid (5,5); \draw[thick] (0,0) rectangle (5,5);}
+\newcommand{\slabels}{%
+  \foreach \col [count=\i] in {a,b,c,d,e} \node[font=\scriptsize,below,text height=1.5ex,text depth=0.25ex] at (\i-0.5,0) {\col};
+  \foreach \i in {1,...,5} \node[font=\scriptsize,left] at (0,\i-0.5) {\i};}
+\newcommand{\rock}[2]{\fill[gray!55] (#1-0.5,#2-0.5) circle (0.32);}
+\newcommand{\eleph}[3]{\begin{scope}[shift={(#1-0.5,#2-0.5)},rotate=#3]
+  \draw[line width=0.9pt,fill=white] (0,0.33) -- (-0.25,-0.22) -- (0.25,-0.22) -- cycle;\end{scope}}
+\newcommand{\rhino}[3]{\begin{scope}[shift={(#1-0.5,#2-0.5)},rotate=#3]
+  \fill[black] (0,0.36) -- (-0.27,-0.24) -- (0.27,-0.24) -- cycle;\end{scope}}
+\newcommand{\wall}{\rock{2}{3}\rock{3}{3}\rock{4}{3}}
+\newcommand{\bgrid}{\draw[gray!60] (0,0) grid (7,7); \draw[thick] (0,0) rectangle (7,7);}
+\newcommand{\bwall}{\foreach \x in {2,...,6} {\rock{\x}{4}}}
+
+\newcommand{\gl}[4]{\fill[#4] (#1-1,#2-1) rectangle (#1,#2); \node[font=\tiny] at (#1-0.5,#2-0.5) {#3};}
+
+\raggedbottom
+\begin{document}
+
+\title{Solving and Explaining Small Variants of Siam}
+\author{Octave Koenig}
+\authorrunning{O. Koenig}
+\institute{École Polytechnique, Institut Polytechnique de Paris, Palaiseau, France\\
+\email{octave.koenig@polytechnique.edu}}
+
+\maketitle
+
+\begin{abstract}
+In Siam, two players try to push a rock off a $5\times5$ board. By retrograde analysis we strongly solve ten variants $\Siam{n}{k}$, played on an $n\times n$ board with $k$ animals per side. We consider $1\le k\le5$ for $n=3$, $1\le k\le3$ for $n=4$ and $1\le k\le2$ for $n=5$. Eight variants are drawn. The first player wins $\Siam{3}{4}$ in 23 plies and $\Siam{3}{5}$ in 11. In both games, every winning strategy requires a push from reserve against some defence.
+
+With one animal per side, the game is drawn for every $n\ge3$. For $n\ge5$ we give a strategy for either player that keeps every rock on its initial square except possibly one, displaced by a single vertical step. For odd $n\ge5$, the second player can keep every rock fixed. On $5\times5$, the first player cannot do so, but can confine the rocks to three layouts with at most two rock moves in total. We verify both claims by computer.
+
+In $\Siam{5}{2}$, neither player can guarantee that all rocks stay on the board. By restricting legal moves, we show that pushes requiring two or more animals facing the same way are necessary both to refute each of the 40 losing openings and to draw as second player against two central openings.
+
+\keywords{Siam \and Retrograde analysis \and Safety games \and Rule ablation}
+\end{abstract}
+
+\section{Introduction}
+
+Siam is a two-player board game designed by Didier Dhorbait and published by Ferti in 2005~\cite{siam}. It can be played on Board Game Arena~\cite{bga}. We know of no published solution of Siam or its smaller variants.
+
+In Pentago~\cite{irving2014} and Quixo~\cite{tanaka2022} the number of marked squares never decreases, while in checkers~\cite{schaeffer2007} the number of pieces never increases. This gives a natural order in which to solve layers of positions. In Siam, animals can leave the board and return, so this ordering fails. We solve the resulting cyclic graph as a whole. Even after symmetry reduction, standard Siam has about $6.0\times10^{16}$ positions (Section~\ref{sec:size}). We therefore study variants with smaller boards or fewer animals~\cite{winands2026}.
+
+Can a player draw simply by blocking? On the standard board, both $\Siam{5}{1}$ and $\Siam{5}{2}$ are drawn (Section~\ref{sec:retro}). With one animal per side, we prove that either player can keep every rock off the border on any board of side $n\ge5$ (Section~\ref{sec:k1}). With two animals on $5\times5$, either player loses if forbidden to make a winning push (Section~\ref{sec:k2}). Such \emph{rule ablations} reveal which moves a strategy must allow for, even when a particular optimal line never uses them.
+
+\paragraph{Related work.} Two other pushing games on $5\times5$ boards, Quixo~\cite{tanaka2022} and Ostle~\cite{takizawa2023}, are drawn. Quixo on $4\times4$ is a first-player win. Small variants of Abalone have also been solved~\cite{gutstadt2023}. For a survey of solved games see~\cite{vandenherik2002}, and for recent solutions see~\cite{bjornsson2026,sanno2025}. Previous work has compared rule sets through exact solutions of Pylos~\cite{sanno2025} and AlphaZero self-play in chess~\cite{tomasev2020}. Here we restrict the moves of one or both players and use changes in the exact value to prove necessity.
+
+\section{The Game}\label{sec:rules}
+
+\paragraph{Rules.} We use the 2005 rules without the two optional restrictions~\cite[p.~3, Fig.~10]{siam}. Players may enter on c1 and c5 from their first turn, and voluntary exits are unlimited. Columns run from left to right (a, b, \ldots) and rows from bottom to top ($1,2,\ldots$). The outer ring of the $n\times n$ board is the \emph{border}. The players, Elephants and Rhinoceroses, each have $k$ animals. Each animal on the board faces N, E, S or W. The others form their owner's \emph{reserve}.
+
+On each turn a player acts with one of their animals. The five actions are
+(i)~\emph{enter} by placing a reserve animal on an empty border square in any orientation,
+(ii)~\emph{exit} by returning a border animal to the reserve,
+(iii)~\emph{step} to an orthogonally adjacent empty square in any final orientation,
+(iv)~\emph{rotate} in place to any other orientation, or
+(v)~\emph{push} by moving one square straight ahead into an occupied square. An animal may also push from reserve by entering an occupied border square at right angles to the edge, facing inwards (either edge at a corner).
+
+\paragraph{Pushing.} The \emph{line} comprises the pusher and the contiguous pieces ahead of it up to the first gap or the board edge. Regardless of ownership, animals facing along the push contribute $+1$ to its \emph{force}, those facing against it $-1$, and the others $0$. A push is legal if its force is at least~1 and at least the number of rocks in the line (Fig.~\ref{fig:rules}b,c). All pieces in the line advance one square without turning. An ejected animal returns to its owner's reserve. Ejecting a rock ends the game. Of the animals facing along the push in the line, the one nearest the ejected rock wins for its owner, who may be the opponent. We count infinite play as a draw. One move by one player is a \emph{ply}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.35]
+  \begin{scope}
+    \sgrid \slabels \wall
+    \node[font=\footnotesize] at (2.5,-1.85) {(a)};
+  \end{scope}
+  \begin{scope}[shift={(7.2,0)}]
+    \sgrid \slabels \wall
+    \eleph{3}{2}{\dirN}
+    \draw[-{Stealth[length=4pt]},thick,blue!60!black] (2.92,2.15) -- (2.92,3.75);
+    \node[font=\footnotesize] at (2.5,-1.85) {(b)};
+  \end{scope}
+  \begin{scope}[shift={(14.4,0)}]
+    \sgrid \slabels \wall
+    \eleph{3}{2}{\dirN}
+    \rhino{3}{4}{\dirS}
+    \node[font=\footnotesize] at (2.5,-1.85) {(c)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Initial rock layout on $5\times5$. (b) The elephant (white) on c2 faces north and can push the rock from c3 to c4. (c) The rhinoceros (black) on c4 faces south, reducing the force to $1-1=0$ and preventing the push.}
+\label{fig:rules}
+\end{figure}
+
+\paragraph{Variants.} In $\Siam{n}{k}$, $n\ge3$ and $k\ge1$. The $n-2$ rocks initially occupy the inner squares of row $\lfloor n/2\rfloor+1$ (b2 for $n=3$, b3 and c3 for $n=4$, and b3, c3 and d3 for $n=5$). All animals start in reserve and Elephants move first. Here, standard Siam denotes $\Siam{5}{5}$ under these rules.
+
+\section{Size of the State Space}\label{sec:size}
+
+Under symmetric rules we normalise the player to move by swapping colours whenever Rhinoceroses are to move. With $r$ rocks and at most $k$ animals per side, the number of such nonterminal boards, before checking reachability, is
+\[
+B(n,r,k)=\binom{n^2}{r}\sum_{a=0}^{k}\sum_{b=0}^{k}\binom{n^2-r}{a}\binom{n^2-r-a}{b}\,4^{a+b},
+\]
+where $a,b$ count the animals of each side on the board and infeasible terms are zero. To apply Burnside's lemma, decompose each symmetry into cycles of squares. On a board fixed by that symmetry each cycle is empty, filled with rocks, or occupied by one side. In the last case the orientation of one animal determines the others in the cycle and must return to itself after a full circuit. We average the eight fixed-board counts and check small cases by enumeration (Table~\ref{tab:size}).
+
+\begin{table}[ht]
+\centering
+\caption{Normalised boards and their symmetry classes. D denotes a draw and W$d$ a first-player win in $d$ plies. Draws count classes. Max W is the largest winning depth for the side to move. Farthest is the maximum shortest-path distance from the start in the quotient graph. Both are in plies. Storage assumes two bits per class.}
+\label{tab:size}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrcrrrr@{}}
+\toprule
+Board & $k$ & Positions & Up to & Value & Draws & Max & Farthest & 2-bit \\
+ & & & symmetry & & & W & & table \\
+\midrule
+$3\times3$ & 1 & 8\,649 & 1\,095 & D & 521 & 5 & 8 & 274 B \\
+ & 2 & 1\,177\,929 & 147\,613 & D & 30\,194 & 21 & 9 & 37 kB \\
+ & 3 & 33\,498\,441 & 4\,189\,045 & D & 504\,920 & 85 & 10 & 1.0 MB \\
+ & 4 & 193\,810\,761 & 24\,232\,753 & W23 & 202\,479 & 93 & 11 & 6.1 MB \\
+ & 5 & 322\,834\,761 & 40\,365\,073 & W11 & 48\,961 & 63 & 12 & 10.1 MB \\
+\addlinespace
+$4\times4$ & 1 & 363\,000 & 45\,381 & D & 8\,382 & 21 & 15 & 11 kB \\
+ & 2 & 201\,989\,880 & 25\,252\,257 & D & 4\,016\,799 & 41 & 15 & 6.3 MB \\
+ & 3 & $3.5\times10^{10}$ & 4\,361\,802\,657 & D & 393\,553\,004 & 81 & 16 & 1.1 GB \\
+ & 4 & $2.2\times10^{12}$ & $2.8\times10^{11}$ & & & & & 69 GB \\
+\addlinespace
+$5\times5$ & 1 & 17\,408\,700 & 2\,176\,959 & D & 261\,170 & 31 & 26 & 0.5 MB \\
+ & 2 & $2.7\times10^{10}$ & 3\,404\,697\,751 & D & 171\,519\,292 & 125 & 24 & 851 MB \\
+ & 3 & $1.5\times10^{13}$ & $1.9\times10^{12}$ & & & & & 480 GB \\
+ & 4 & $3.9\times10^{15}$ & $4.8\times10^{14}$ & & & & & 121 TB \\
+ & 5 & $4.8\times10^{17}$ & $6.0\times10^{16}$ & & & & & 15 PB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Retrograde Analysis}\label{sec:retro}
+
+We use retrograde analysis~\cite{vandenherik2002,romein2003,thompson1986}. A slot has index $qM+a$, where $q$ ranks the rock layout up to symmetry, $M$ is the double sum in $B(n,r,k)$, and $0\le a<M$ ranks animal placements and orientations. We mark non-canonical slots invalid. With a one-sided restriction the state must also record whether the player to move is restricted.
+
+Parallel passes scan unsettled positions. Every position in the solved variants has a nonterminal move, even under our restrictions. One can rotate an animal or, with all one's animals in reserve, enter an empty border square since $k+r<4n-4$. Thus even a player delaying defeat can ignore pushes that win immediately for the opponent. Pass~1 marks immediate wins. A move to a loss for the opponent gives a win, one ply beyond the shallowest such loss. If all successors are wins for the opponent, the loss depth is one plus their maximum depth. Thus pass~$t$ marks wins $\mathcal{W}_t$ for odd $t$ and losses $\mathcal{L}_t$ for even $t$. Once a pass adds nothing, all remaining positions are draws.
+
+Our reported C/OpenMP runs used 16 bits per slot, including depth. The largest full-rules table, $\Siam{4}{3}$, has $6.1\times10^9$ slots (12.2~GB). It took 82 passes and 85 minutes on a 28-thread desktop (Intel Core i7-14700K, 20 cores, 64~GB RAM, GCC~11.5).
+
+\paragraph{Verification.} Separate C and Python implementations agree on all moves in 5\,500 random $5\times5$ positions ($k\in\{1,2,5\}$). A Python solver reproduces all values and depths for $\Siam{3}{1}$, $\Siam{3}{2}$ and $\Siam{4}{1}$. Valid slot counts match Table~\ref{tab:size}. A full consistency pass reproduces every value and depth from its successors. On the generated graph, induction on the stored depth certifies the wins and losses. Each draw has a drawn successor and offers neither an immediate win nor a losing successor. Runs on different machines reproduce the tables for $\Siam{5}{1}$, $\Siam{5}{2}$, $\Siam{3}{4}$ and $\Siam{3}{5}$ byte for byte.
+
+\paragraph{Results.} All classes in each solved variant are reachable from the start. Eight of the ten games are drawn. The first player wins $\Siam{3}{4}$ in 23 plies and $\Siam{3}{5}$ in 11 (Table~\ref{tab:size}). Opening depths throughout include the opening move.
+Over the solved range of $k$, the fraction of drawn classes falls from 47.6\% to 0.12\% on $3\times3$ and from 12.0\% to 5.0\% on $5\times5$. For $k=3$, only the eight outward-facing corner entries lose on $3\times3$ (18 plies). In $\Siam{4}{3}$ only entries on a4 and d4, the corners nearest the rocks, lose (24 to 40 plies). All 64 openings draw in $\Siam{5}{1}$, where the longest loss takes 30 plies.
+
+\paragraph{Rule ablation.} We forbid a class of pushes to both players and solve the game again. If a win disappears, every winning strategy under the original rules must use such a push against \emph{some} defence. Otherwise that strategy would still win against the reduced set of replies. Likewise, if restricting only one player turns a draw into a loss for that player, every strategy guaranteeing at least a draw must use a forbidden push against some opposing play. We call such non-losing strategies in drawn positions \emph{drawing strategies}.
+
+\paragraph{The crowded $3\times3$ board.} In $\Siam{3}{4}$, the four entries at an edge midpoint facing the rock win. The eight corner entries facing along an edge draw and the other 20 openings lose. In $\Siam{3}{5}$, those eight corner entries also win (23 plies), leaving no drawn opening. Banning pushes from reserve for both players makes all 32 openings draw in both games. Hence every winning strategy uses a push from reserve against some defence. Such pushes account for 10 of 23 plies and 6 of 11 plies in the two optimal lines we extracted, respectively.
+
+For example, after b1 facing N, a rhinoceros entering b3 facing S blocks the direct push ($1-1=0$). A second elephant can push from reserve at b1 ($2-1=1$), ejecting the rhinoceros and moving the rock to b3. Whatever the reply, Elephants can win on their next turn. Thus the entry on b3 loses within three further plies even for $k=2,3$. For $k=4,5$, all other replies lose too. These are the only solved variants in which the board can fill up. In the drawn lines we extracted without entry pushes, eight entries fill the board and both players then rotate indefinitely.
+\section{One Animal per Side}\label{sec:k1}
+\subsection{The Second Player Freezes the Rocks on Odd Boards}\label{sec:freeze}
+
+Let $k=1$ and let $n\ge5$ be odd. Write $(x,y)$ for the square in column $x$ and row $y$, and set $m=(n+1)/2$. Rocks occupy $(x,m)$ for $2\le x\le n-1$. The \emph{row ends} are $(1,m)$ and $(n,m)$. Reflection across the middle row is $\rho(x,y)=(x,n+1-y)$. The \emph{firing squares} comprise rows $m\pm1$ and the row ends (Fig.~\ref{fig:freeze}a). Animal $X$ \emph{aims} at $Y$ if $X$ faces $Y$ along a row or column and every intervening square holds a rock. Here A is the first player's elephant and D the second player's rhinoceros.
+
+\paragraph{Strategy G.} D never pushes and maintains two conditions after each reply.
+\begin{description}[font=\normalfont\itshape,nosep]
+\item[(P) Placement.] If A is in reserve, so is D. If A is on a row end $e$, D stands on one of the two squares adjacent to $e$ in its column. Otherwise D stands on $\rho(\mathrm{A})$.
+\item[(O) Orientation.] If A aims at D, D faces A. Otherwise, if A is on a firing square, D does not face A.
+\end{description}
+When A aims at D, the opposed animals cancel each other's force (Fig.~\ref{fig:freeze}b,c). The second clause of (O) leaves D free to turn towards A on the next move.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.35]
+  \begin{scope}
+    \foreach \x in {1,...,5} {\sqshade{\x}{2}\sqshade{\x}{4}}
+    \sqshade{1}{3}\sqshade{5}{3}
+    \sgrid \slabels \wall
+    \node[font=\footnotesize] at (2.5,-1.85) {(a)};
+  \end{scope}
+  \begin{scope}[shift={(7.1,0)}]
+    \sgrid \slabels \wall
+    \eleph{2}{4}{\dirS}
+    \rhino{2}{2}{\dirN}
+    \draw[densely dashed,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (1.12,3.5) -- (1.12,1.5);
+    \node[font=\scriptsize] at (0.62,2.5) {$\rho$};
+    \node[font=\footnotesize] at (2.5,-1.85) {(b)};
+  \end{scope}
+  \begin{scope}[shift={(14.2,0)}]
+    \sgrid \slabels \wall
+    \eleph{1}{3}{\dirN}
+    \rhino{1}{4}{\dirS}
+    \node[font=\footnotesize] at (2.5,-1.85) {(c)};
+  \end{scope}
+  \begin{scope}[shift={(21.3,0)}]
+    \sgrid \slabels \wall
+    \rhino{2}{2}{\dirE}
+    \eleph{3}{2}{\dirW}
+    \node[font=\footnotesize] at (2.5,-1.85) {(d)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Strategy G on $5\times5$. (a) Firing squares (shaded). (b) A on b4 aims at D through b3. D on $\rho(\mathrm{b4})=\mathrm{b2}$ faces A (force $1-1=0$). (c) A on row end a3 aims at D on a4; D faces A. (d) Zugzwang of Section~\ref{sec:first}, Elephants to move.}
+\label{fig:freeze}
+\end{figure}
+
+\begin{lemma}\label{lem:nopush}
+If A is to move, the rocks are in place, and (P) and (O) hold, then A has no legal push.
+\end{lemma}
+
+\begin{proof}
+If A is in reserve, so is D, and the empty border precludes an entry push. At a row end, A can face the edge, an empty square, the $n-2\ge3$ rocks (too many for force~1), or D. In the last case D faces A by (O), giving force~0.
+
+Otherwise A and D are in the same column at positive even distance, hence are not adjacent. A can face an occupied neighbouring square only from $(x,m\pm1)$ with $2\le x\le n-1$, looking towards the rock on $(x,m)$. D is immediately beyond it by (P) and faces A by (O), again giving force~0.\qed
+\end{proof}
+
+\begin{lemma}\label{lem:restore}
+Under the hypotheses of Lemma~\ref{lem:nopush}, every move of A admits a reply by D that restores (P) and (O) without pushing.
+\end{lemma}
+
+\begin{proof}
+Under (P), A can aim at D only from a firing square. Away from the row ends, their distance is even and their column holds at most one rock, so aiming requires distance two. D can always rotate away, since at most one of three directions faces A.
+
+By Lemma~\ref{lem:nopush}, four cases remain.
+
+\emph{Entry at $s$.} D enters at $\rho(s)$, or at a vertical neighbour of a row end $s$, choosing an orientation satisfying (O). All these squares lie on the border.
+
+\emph{Exit.} D is also on the border by (P) and exits.
+
+\emph{Rotation.} D also rotates. If A now aims at D, it did not do so before. Since A is on a firing square, (O) ensured that D was not already facing A. D can therefore turn to face A. Otherwise D turns away from A.
+
+\emph{Step from $s$ to $t$.} We distinguish three cases.
+
+\noindent(1)~If neither square is a row end, $\rho(t)$ is empty, distinct from $t$, and adjacent to $\rho(s)$. D steps there, satisfying (O).
+
+\noindent(2)~If $t$ is a row end, A came from a vertical neighbour $s$ and D stands on the other, $\rho(s)$. Previously A was on a firing square but could not aim through the empty $t$, so D was not facing $t$ by (O). D can now rotate to face A if A aims at D, or away otherwise.
+
+\noindent(3)~If $s$ is a row end, A steps to the vertical neighbour $t$ left free by D. D is already at $\rho(t)$. A cannot aim through the empty $s$, so D rotates away.\qed
+\end{proof}
+
+\begin{theorem}\label{thm:freeze}
+In $\Siam{n}{1}$ with $n\ge5$ odd, the second player has a strategy under which no rock ever moves. In particular, the second player cannot lose.
+\end{theorem}
+
+\begin{proof}
+Initially (P) and (O) hold. By Lemmas~\ref{lem:nopush} and~\ref{lem:restore}, A cannot push and D restores both conditions without pushing. The rocks therefore never move.\qed
+\end{proof}
+
+\begin{remark}
+Reflection fixes the row ends, where a plain mirror strategy fails. For $n=3$, A can push the lone rock from a row end. To see why (O) covers the outer columns, suppose A on a2 and D on a4 faced each other across empty a3 on $5\times5$. A could step to a3 facing N. D would already face A and could neither pass nor reach a2 in one move.
+\end{remark}
+
+\subsection{Either Player Can Confine the Rocks}\label{sec:first}
+
+Can the first player also keep the rocks fixed? On $5\times5$ the answer is no.
+
+\begin{proposition}[computer-assisted]\label{prop:nofreeze}
+In $\Siam{5}{1}$, the second player can force a rock to move within 8 plies of the start, and within 6 unless the first player opens on c1 or c5.
+\end{proposition}
+
+We solve a safety game for a prescribed family of rock layouts. At round zero mark all positions outside the family, including rock ejections. At each subsequent round mark positions where \emph{some} move (second player to move) or \emph{every} move (first player to move) leads to a previously marked position. The first round in which a position is marked gives the forced exit time in plies. Unmarked positions at convergence are safe. Here we allow only the initial layout.
+
+Figure~\ref{fig:freeze}d illustrates the zugzwang. If the elephant could pass and the rhinoceros turned north, the elephant could push it from b2 to a2. Instead it must leave c2 or turn away from b2. The rhinoceros can then face north and push b3 unless a rock moves sooner.
+
+A player can still draw by restoring the initial layout after each displacement. The strategy works for either player on both odd and even boards.
+
+\begin{theorem}\label{thm:confine}
+In $\Siam{n}{1}$ with $n\ge5$, either player can ensure that after every ply at most one rock is off its initial square. Any such rock is exactly one square above or below its starting square. Thus no rock reaches the border and the game is drawn.
+\end{theorem}
+
+For odd $n\ge5$, Theorem~\ref{thm:freeze} gives the second player a stronger guarantee. Together with the draws for $n=3,4$ in Table~\ref{tab:size}, Theorem~\ref{thm:confine} settles $\Siam{n}{1}$ for every $n\ge3$. Write D for the animal of the player following the strategy and A for the opposing animal.
+
+\paragraph{Shadows.} For any $n\ge5$ set $m=\lfloor n/2\rfloor+1$, so that $3\le m\le n-2$, and let $W=\{(x,m):2\le x\le n-1\}$ be the initial layout. Let $\Gamma$ be the graph whose vertices are the squares outside $W$ and the reserve $R$. Squares that share a side are adjacent, and $R$ is adjacent to every border square. Write $\delta$ for the distance in $\Gamma$. With the rocks on $W$, every step, exit or entry on an empty square follows an edge of $\Gamma$.
+
+The \emph{shadow} $\sigma(v)$ of a square $v$ outside row $m$ lies in the same column, on the other side of row $m$ and one row further from it. Thus $\sigma(x,m\pm h)=(x,m\mp(h+1))$ for $h\ge1$, or $R$ if the board has no such row. The shadow of $R$ and of each row end is $R$. If A pushes an adjacent rock vertically from $v$, D can guard it from $\sigma(v)$ and push it back once A ceases to oppose the push. We use two facts.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $u$ and $v$ are adjacent in $\Gamma$, then $\sigma(u)$ and $\sigma(v)$ are equal or adjacent.
+\item If $\sigma(v)$ is a square, it is at least three rows away from $v$.
+\end{enumerate}
+Fact (b) holds because the rows differ by $2h+1$. For (a), neighbours in the same row have shadows that are neighbours in the same row, or both are $R$. Vertical neighbours on the same side of row $m$ have shadows that are vertical neighbours, or a border square and $R$, or both $R$. The shadow of a row end is $R$, and those of its vertical neighbours are the border squares $(x,m\pm2)$ with $x\in\{1,n\}$. Finally $\sigma(R)=R$, and the shadow of a border square is $R$ or a border square. This is clear in columns $1$ and $n$. In the other columns $\sigma(x,1)=R$, while $\sigma(x,n)$ is $R$ for odd $n$ and $(x,1)$ for even $n$.
+
+\paragraph{Invariant.} When the layout is $W$, we identify each animal with its vertex in $\Gamma$. An animal above or below row $m$ \emph{faces the wall} if it points towards that row. After each of its moves, D ensures that one of the following holds with A to move (Fig.~\ref{fig:kinds}). The layout is $W$ except in (ii), and $s\in\{1,-1\}$. Cases (iii) and (iv) are stated up to left--right reflection.
+% (i)--(v) are the families I, B, C, S and H of verify_general_k1.py.
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=*,widest=iii]
+\item $\delta(\mathrm{D},\sigma(\mathrm{A}))\le1$. If A is in reserve, D is in reserve, on a corner, or on another border square facing outwards. If A is next to a rock and faces it, D is not on $\sigma(\mathrm{A})$ facing the wall.
+\item The rock of column $x$ is on $(x,m-s)$, A is on $(x,m)$ and D is on $(x,m-2s)$. Both animals face this rock.
+\item A is on the row end $(1,m)$, and D is on $(2,m-s)$ facing the wall.
+\item A is on $(1,m-s)$ and D is on $(2,m-s)$. D faces A if and only if A faces D.
+\item A is at least two rows away from row $m$, and D is on the next square of the same column towards row $m$. If D is next to a rock, D faces A if and only if A faces D.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.3]
+  \begin{scope}
+    \foreach \x/\y in {4/2,3/2,5/2,4/1,4/3} {\sqshade{\x}{\y}}
+    \bgrid \bwall
+    \draw[very thick] (3,1) rectangle (4,2);
+    \eleph{4}{5}{\dirS}\rhino{3}{2}{\dirE}
+    \node[font=\footnotesize] at (3.5,-1) {(i)};
+  \end{scope}
+  \begin{scope}[shift={(8.2,0)}]
+    \bgrid \rock{2}{4}\rock{3}{4}\rock{5}{4}\rock{6}{4}\rock{4}{3}
+    \eleph{4}{4}{\dirS}\rhino{4}{2}{\dirN}
+    \node[font=\footnotesize] at (3.5,-1) {(ii)};
+  \end{scope}
+  \begin{scope}[shift={(16.4,0)}]
+    \bgrid \bwall
+    \eleph{1}{4}{\dirN}\rhino{2}{3}{\dirN}
+    \node[font=\footnotesize] at (3.5,-1) {(iii)};
+  \end{scope}
+  \begin{scope}[shift={(24.6,0)}]
+    \bgrid \bwall
+    \eleph{1}{3}{\dirE}\rhino{2}{3}{\dirW}
+    \node[font=\footnotesize] at (3.5,-1) {(iv)};
+  \end{scope}
+  \begin{scope}[shift={(32.8,0)}]
+    \bgrid \bwall
+    \eleph{4}{2}{\dirN}\rhino{4}{3}{\dirS}
+    \node[font=\footnotesize] at (3.5,-1) {(v)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The invariant on $7\times7$, with A (white) to move and D in black. In (i) the frame marks A's shadow. Shading shows the possible locations of D, subject to the orientation condition.}
+\label{fig:kinds}
+\end{figure}
+
+\begin{lemma}\label{lem:closure}
+If one of (i)--(v) holds with A to move, then every move of A admits a reply by D that restores one of them.
+\end{lemma}
+
+\begin{proof}
+\emph{From (i), without a push.} Let A go from $v$ to $v'$, with $v'=v$ for a rotation. If $\delta(\mathrm{D},\sigma(v'))\ge2$, then by (a) D is adjacent to $\sigma(v)$ and moves there. If $\sigma(v)=R$, D exits. Otherwise this square is free by (b), since A moved at most one step. By (a), D is now within distance one of $\sigma(v')$.
+
+Suppose instead that $\delta(\mathrm{D},\sigma(v'))\le1$. If on the board, D exits when $v'=R$ and rotates otherwise. If in reserve, D enters on $\sigma(v')$ when this is a square, and on any empty border square otherwise.
+
+In either distance case, when $v'=R$, D ends in reserve or chooses an outward orientation on the border. When $v'\ne R$, at most one orientation is forbidden, and even a rotation leaves three choices.
+
+\emph{From (i), with a push.} A push along row $m$ from a row end would have to move at least three rocks with at most two animals. If A is on $(x,m+s)$ and faces the rock on $(x,m)$, then $\sigma(\mathrm{A})=(x,m-2s)$. If D is on $(x,m-s)$, it does not face the wall, since the push is legal, and it is pushed to $(x,m-2s)$. Otherwise it is on $(x,m-2s)$ without facing the wall, or adjacent to this vacant square. D can therefore face the wall on $(x,m-2s)$ by rotating, stepping there or entering from reserve, giving (ii).
+
+In any other push, the first piece in front of A is D. Then $\sigma(\mathrm{A})=R$, since otherwise D would be in reserve or, by (b), at least two rows away from A. So D is on the border. Only a push from reserve could move D into the interior. But then D either occupies a corner, where the push follows the border, or faces outwards, reducing the force to zero. D thus exits from the border or, if ejected, re-enters as above. A has moved along an edge of $\Gamma$ from a vertex whose shadow is $R$. By (a), its new shadow is at distance at most one from $R$, so (i) holds.
+
+\emph{From (ii).} A cannot push, as the force is $1-1=0$. If A rotates or steps to $(x,m+s)$, D pushes. No animal opposes this push, the rock returns to $(x,m)$, and A is on $(x,m+s)$ in both cases. D is on $(x,m-s)$, next to $\sigma(\mathrm{A})=(x,m-2s)$, so (i) holds. The only other moves of A lead from column $2$ or $n-1$ to the nearest row end, and the same push gives (iii).
+
+\emph{From (iii).} As above, A has no legal push. If A steps to $(1,m-s)$, next to D, then D rotates so as to reach (iv), which is possible because it was not facing A. After any other move, D steps to $(1,m-s)$ facing outwards. It is then adjacent to $\sigma(\mathrm{A})$, which is $R$ or $(1,m-2s)$, so (i) holds.
+
+\emph{From (iv).} A has no legal push, since D faces A if A faces D. If A rotates, D rotates so as to reach (iv) again. This is possible, because D was not facing A if A has just turned towards it. If A exits or steps to $(1,m)$, D steps to $(1,m-s)$ facing outwards, and (i) holds. If A steps to $(1,m-2s)$, D follows to $(1,m-s)$, giving (v).
+
+\emph{From (v).} D bars the way of A towards row $m$. If A rotates, D rotates. If A steps sideways or away from row $m$, D makes the same step. As in (iv), D can satisfy the condition on orientations, so (v) holds again. If A exits, D exits too if it is on the border. Otherwise D steps to the square that A has left, facing outwards. In both cases (i) holds. Finally, suppose that A pushes D. Then D was not facing A, so it was not next to a rock. Both animals move one square towards row $m$. If D is still off row $m$, it rotates to restore (v), turning towards A if now next to a rock. If D is on a row end $(x,m)$, then A is on some $(x,m-s)$, and D steps to $(x,m+s)$, next to $\sigma(\mathrm{A})=(x,m+2s)$, so (i) holds.\qed
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:confine}]
+Initially both animals are in reserve, giving (i) if D plays second. If D plays first, it establishes (i) by entering at a corner or facing outwards on any other border square. By Lemma~\ref{lem:closure}, D can restore the invariant after every move of A. Only a vertical push by A from (i) can disturb $W$. D then establishes (ii), where A cannot push, and returns the rock on D's next turn. The rock stays in its interior column. The two possible rows of displacement, $m-1$ and $m+1$, are also interior since $3\le m\le n-2$.\qed
+\end{proof}
+
+\paragraph{Three layouts on $5\times5$.} Theorem~\ref{thm:confine} allows seven layouts on $5\times5$. The first player needs only three.
+
+\begin{proposition}[computer-assisted]\label{prop:minimal}
+In $\Siam{5}{1}$, let $E=\{\mathrm{b2},\mathrm{b4},\mathrm{d2},\mathrm{d4}\}$ and $C=\{\mathrm{c2},\mathrm{c4}\}$. For $s\in E\cup C$, let $W_s$ be obtained from $W$ by moving the vertically adjacent rock to $s$. For $S\subseteq E\cup C$, set $F_S=\{W\}\cup\{W_s:s\in S\}$.
+
+The first player can maintain $F_S$ forever if and only if $S$ contains at least one of the six sets $\{\mathrm{b2},\mathrm{d2}\}$, $\{\mathrm{b4},\mathrm{d4}\}$, $\{\mathrm{b2},\mathrm{b4},\mathrm{c2}\}$, $\{\mathrm{b2},\mathrm{b4},\mathrm{c4}\}$, $\{\mathrm{d2},\mathrm{d4},\mathrm{c2}\}$ and $\{\mathrm{d2},\mathrm{d4},\mathrm{c4}\}$. This holds for 34 of the 64 choices of $S$. In the other 30, the optimal exit time is exactly 8 plies.
+\end{proposition}
+
+We solved all 64 safety games as in Proposition~\ref{prop:nofreeze}. No pair of layouts suffices for the first player. Two animals cannot push three rocks, so the first change from $W$ must yield some $W_s$. Yet every singleton $S$ fails.
+
+For $S=\{\mathrm{b2},\mathrm{d2}\}$ the layouts are $W$, $V=\{\mathrm{b2},\mathrm{c3},\mathrm{d3}\}$ and $V'=\{\mathrm{b3},\mathrm{c3},\mathrm{d2}\}$. Only the four c5 entries let the first player maintain $\{W,V,V'\}$ against all replies. Reflection gives the four c1 entries for $\{W,\rho(V),\rho(V')\}$. The booklet's optional opening restriction excludes all eight. We also verified a \href{https://github.com/OctaveKNG/siam-solved/blob/main/python/verify_theorem2.py}{\textcolor{blue}{separate strategy}} that opens on c5 facing~N. We explored all replies, recording each board with the second player to move and the number of rock moves so far. The 675 distinct boards yield 858 such pairs. The count never exceeds two.
+
+\section{Two Animals per Side}\label{sec:k2}
+
+\paragraph{The full solution.} In $\Siam{5}{2}$ the side to move wins in 67.4\% of symmetry classes and loses in 27.5\%. There are 27.9 legal moves on average and at most 83. Under optimal play, 77.0\% of decided positions end within 6 plies and 95.7\% within 20. The deepest wins take 125 plies and the deepest losses 126 (Fig.~\ref{fig:k2}b). The solution took 127 passes, 7.6~GB and 77--85 minutes on 28 threads. All four orientations draw on each of b1, c1, d1, b5, c5 and d5. All 40 entries in columns a and e lose (Fig.~\ref{fig:k2}a).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.46,baseline=(a.base)]
+\foreach \x in {2,3,4} {\gl{\x}{1}{D}{green!25} \gl{\x}{5}{D}{green!25}}
+\foreach \x in {1,5} {\gl{\x}{1}{22}{red!40} \gl{\x}{5}{22}{red!40} \gl{\x}{3}{24}{red!32}
+  \gl{\x}{2}{28}{red!18} \gl{\x}{4}{28}{red!18}}
+\sgrid \slabels \wall
+\node[font=\footnotesize] (a) at (2.5,-1.5) {(a)};
+\end{tikzpicture}\hspace{2.5em}
+\begin{tikzpicture}[baseline=(b.base)]
+\begin{semilogyaxis}[width=6.6cm,height=3.9cm,xmin=0,xmax=128,ymin=1,ymax=3e9,
+  xlabel={depth $d$ (plies)},label style={font=\scriptsize},tick label style={font=\scriptsize},
+  legend style={font=\scriptsize,draw=none,fill=none},legend pos=south west,mark size=0.6pt]
+\addplot[only marks,mark=*,black] coordinates {(1,177520873) (3,1319059387) (5,384365876) (7,94176966) (9,83852222) (11,56536509) (13,35083109) (15,28041590) (17,22379697) (19,18081506) (21,13119400) (23,11665525) (25,8858208) (27,7196379) (29,6448244) (31,4002542) (33,3454768) (35,3326438) (37,2310894) (39,2112280) (41,1590318) (43,1631720) (45,1486681) (47,1117982) (49,1005481) (51,1115779) (53,883681) (55,825430) (57,668170) (59,587289) (61,645491) (63,431472) (65,522732) (67,224734) (69,283870) (71,242306) (73,117416) (75,191257) (77,70996) (79,85180) (81,171685) (83,96362) (85,40235) (87,49171) (89,80071) (91,77265) (93,53057) (95,57174) (97,26541) (99,41776) (101,54655) (103,46153) (105,35150) (107,30660) (109,33754) (111,15621) (113,24855) (115,9030) (117,10426) (119,5083) (121,1306) (123,896) (125,53) };
+\addplot[only marks,mark=o,gray] coordinates {(2,151082179) (4,350990592) (6,107516104) (8,93555554) (10,58797747) (12,34523893) (14,25516279) (16,21610370) (18,17724245) (20,13399162) (22,10714222) (24,9003248) (26,6542681) (28,6039652) (30,4325371) (32,3128562) (34,3364440) (36,2546842) (38,2186892) (40,2003639) (42,1456609) (44,1254343) (46,1171692) (48,1004460) (50,1078568) (52,937713) (54,793262) (56,562087) (58,598422) (60,535679) (62,374294) (64,478232) (66,379619) (68,266948) (70,205944) (72,125307) (74,178784) (76,79068) (78,61988) (80,99008) (82,63014) (84,17648) (86,15936) (88,35954) (90,55705) (92,50790) (94,100901) (96,55290) (98,28726) (100,58563) (102,30050) (104,27931) (106,20913) (108,34641) (110,17076) (112,35589) (114,13923) (116,6345) (118,9439) (120,2541) (122,2318) (124,72) (126,16) };
+\legend{$\mathcal{W}_d$,$\mathcal{L}_d$}
+\end{semilogyaxis}
+\node[font=\footnotesize] (b) at (2.55,-1.0) {(b)};
+\end{tikzpicture}
+\caption{$\Siam{5}{2}$. (a) D denotes a draw in all orientations. Numbers give plies to defeat including the opening. On a2, a4, e2 and e4, facing row~3 gives 38 instead of 28. (b) Winning and losing classes by depth on a logarithmic scale.}
+\label{fig:k2}
+\end{figure}
+
+\paragraph{Punishing entries in columns a and e.} A push is \emph{simple} if its line contains at most one rock and no animal faces against the push. Every non-simple push requires at least two animals facing along the push, possibly of different colours. Counting each symmetry class once, non-simple pushes account for only about 0.015\% of legal moves. Banning them reduces the mean branching factor from 27.861 to 27.857.
+
+When both players are restricted to simple pushes, all 64 openings draw. For each of the 40 losing openings under the full rules, every winning strategy of Rhinoceroses must therefore use a non-simple push against some defence (Section~\ref{sec:retro}). Yet after a1 facing N, our solver, breaking ties by move order, returns an optimal line in which Rhinoceroses win in 21 further plies and every push by either side is simple. This line alone gives no indication that a non-simple push is necessary against other defences.
+
+\paragraph{Asymmetric ablations.} Here D is the restricted player, moving first or second. The opponent A retains all legal moves.
+
+\emph{Winning pushes.} If D may not eject a rock to win, D loses from every nonterminal position within 36 plies. From the start, A wins in 26 plies when D plays first and 23 when D plays second. Thus every drawing strategy for either player must itself make a winning push against some opposing play. Neither player can therefore guarantee that all rocks stay on the board forever.
+
+\emph{Returning rocks to the interior.} If D may not push a rock from a border square to an inner square, the initial position remains drawn for either assignment of D, with the same 24 drawing openings. Either player can therefore secure a draw from the start without such a push.
+
+\emph{Simple pushes only.} As first player, D can still draw with 20 of the original 24 drawing openings. As second player, D loses in 37 plies after c1 facing N or c5 facing S and draws against the other 62 openings. Against either opening, every drawing strategy for the second player must use a non-simple push against some continuation.
+
+\section{Conclusion}
+
+With one animal per side, either player can draw by keeping the rocks off the border for every $n\ge5$. With two animals per side on $5\times5$, both players must be prepared to win. An explicit drawing strategy for $\Siam{5}{2}$ that avoids table lookups remains to be found.
+
+For $\Siam{5}{1}$, a direct proof of Proposition~\ref{prop:minimal} might also explain why only c5 openings allow the first player to maintain $\{W,V,V'\}$. The next computational targets, $\Siam{4}{4}$ and $\Siam{5}{3}$, exceed our solver's memory budget (Table~\ref{tab:size}). Distributed retrograde analysis, forward search or new invariants may help. A further question is whether larger boards also yield first-player wins once there are enough animals to fill them.
+
+
+\paragraph{Code and data.} The solver, rules, strategies and computation logs are available at \url{https://github.com/OctaveKNG/siam-solved}.
+
+\begin{credits}
+\subsubsection{\ackname}
+The computations were run on machines of École Polytechnique. The author used AI agents to assist with coding and help translate the original manuscript from French to English. The author takes full responsibility for the content of this paper.
+
+\subsubsection{\discintname}
+The author has no competing interests to declare that are relevant to the content of this article.
+\end{credits}
+
+\begin{thebibliography}{14}
+\bibitem{bjornsson2026}
+Björnsson, Y., Jónsson, K.V., Benjamínson, D., Steinarsson, S.B., Saussoy, E., Winands, M.H.M.: Solving Breakthrough for the $6\times6$ board. ICGA Journal \textbf{48}(1), 2--15 (2026). \doi{10.1177/13896911261430592}
+
+\bibitem{bga}
+Board Game Arena: Siam. \url{https://en.boardgamearena.com/gamepanel?game=siam}
+
+\bibitem{siam}
+Dhorbait, D.: Siam. Board game and rules (in French). Ferti (2005). \url{https://www.jeuxavolonte.asso.fr/regles/siam.pdf}
+
+\bibitem{gutstadt2023}
+Gutstadt, J., Hogenson, K., Koerner, J.: Solving Abalone on small boards. \href{https://arxiv.org/abs/2308.03208}{\mbox{arXiv:2308.03208}} (2023)
+
+\bibitem{vandenherik2002}
+van den Herik, H.J., Uiterwijk, J.W.H.M., van Rijswijck, J.: Games solved: now and in the future. Artificial Intelligence \textbf{134}(1--2), 277--311 (2002). \doi{10.1016/S0004-3702(01)00152-7}
+
+\bibitem{irving2014}
+Irving, G.: Pentago is a first player win: strongly solving a game using parallel in-core retrograde analysis. \href{https://arxiv.org/abs/1404.0743}{\mbox{arXiv:1404.0743}} (2014)
+
+\bibitem{romein2003}
+Romein, J.W., Bal, H.E.: Solving Awari with parallel retrograde analysis. Computer \textbf{36}(10), 26--33 (2003). \doi{10.1109/MC.2003.1236468}
+
+\bibitem{sanno2025}
+Sanno, Y., Yamamoto, A., Hoki, K.: A strongly solving PYLOS under three rule sets: rule set for children, standard rule set, and rule set for mature players. ICGA Journal \textbf{47}(4), 158--175 (2025). \doi{10.1177/13896911261418683}
+
+\bibitem{schaeffer2007}
+Schaeffer, J., Burch, N., Björnsson, Y., Kishimoto, A., Müller, M., Lake, R., Lu, P., Sutphen, S.: Checkers is solved. Science \textbf{317}(5844), 1518--1522 (2007). \doi{10.1126/science.1144079}
+
+\bibitem{takizawa2023}
+Takizawa, H.: Strongly solved Ostle: calculating a strong solution helps compose high-quality puzzles for recent games. PeerJ Computer Science \textbf{9}, e1560 (2023). \doi{10.7717/peerj-cs.1560}
+
+\bibitem{tanaka2022}
+Tanaka, S., Bonnet, F., Tixeuil, S., Tamura, Y.: Quixo is solved. In: Browne, C., Kishimoto, A., Schaeffer, J. (eds.) Advances in Computer Games. ACG 2021. LNCS, vol.~13262, pp. 85--95. Springer, Cham (2022). \doi{10.1007/978-3-031-11488-5_8}
+
+\bibitem{thompson1986}
+Thompson, K.: Retrograde analysis of certain endgames. ICCA Journal \textbf{9}(3), 131--139 (1986). \doi{10.3233/ICG-1986-9302}
+
+\bibitem{tomasev2020}
+Tomašev, N., Paquet, U., Hassabis, D., Kramnik, V.: Assessing game balance with AlphaZero: exploring alternative rule sets in chess. \href{https://arxiv.org/abs/2009.04374}{\mbox{arXiv:2009.04374}} (2020)
+
+\bibitem{winands2026}
+Winands, M.H.M.: Solving smaller variants. ICGA Journal \textbf{48}(1), 1 (2026). \doi{10.1177/13896911261448679}
+
+\end{thebibliography}
+
+\end{document}

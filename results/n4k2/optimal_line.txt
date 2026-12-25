@@ -1,0 +1,150 @@
+  1 elephants D      enter a1 N             N........##.....
+  2 rhinos   D      enter b1 N             Nn.......##.....
+  3 elephants D      enter a3 N             Nn......N##.....
+  4 rhinos   D      enter-push b1 N        Nn...n..N##.....
+  5 elephants D      exit a1                .n...n..N##.....
+  6 rhinos   D      move b1-c1 N           ..n..n..N##.....
+  7 elephants D      enter d3 W             ..n..n..N##W....
+  8 rhinos   D      move c1-c2 N           .....nn.N##W....
+  9 elephants D      move a3-a2 N           ....Nnn..##W....
+ 10 rhinos   D      rotate b2 E            ....Nen..##W....
+ 11 elephants D      move d3-d4 W           ....Nen..##....W
+ 12 rhinos   D      move b2-b1 S           .s..N.n..##....W
+ 13 elephants D      move a2-a3 N           .s....n.N##....W
+ 14 rhinos   D      move b1-b2 N           .....nn.N##....W
+ 15 elephants D      move a3-a4 E           .....nn..##.E..W
+ 16 rhinos   D      move b2-b1 N           .n....n..##.E..W
+ 17 elephants D      move a4-b4 N           .n....n..##..N.W
+ 18 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 19 elephants D      move b4-c4 W           .....nn..##...WW
+ 20 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 21 elephants D      move c4-b4 N           .n....n..##..N.W
+ 22 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 23 elephants D      move b4-c4 W           .....nn..##...WW
+ 24 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 25 elephants D      move c4-b4 N           .n....n..##..N.W
+ 26 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 27 elephants D      move b4-c4 W           .....nn..##...WW
+ 28 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 29 elephants D      move c4-b4 N           .n....n..##..N.W
+ 30 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 31 elephants D      move b4-c4 W           .....nn..##...WW
+ 32 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 33 elephants D      move c4-b4 N           .n....n..##..N.W
+ 34 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 35 elephants D      move b4-c4 W           .....nn..##...WW
+ 36 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 37 elephants D      move c4-b4 N           .n....n..##..N.W
+ 38 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 39 elephants D      move b4-c4 W           .....nn..##...WW
+ 40 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 41 elephants D      move c4-b4 N           .n....n..##..N.W
+ 42 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 43 elephants D      move b4-c4 W           .....nn..##...WW
+ 44 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 45 elephants D      move c4-b4 N           .n....n..##..N.W
+ 46 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 47 elephants D      move b4-c4 W           .....nn..##...WW
+ 48 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 49 elephants D      move c4-b4 N           .n....n..##..N.W
+ 50 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 51 elephants D      move b4-c4 W           .....nn..##...WW
+ 52 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 53 elephants D      move c4-b4 N           .n....n..##..N.W
+ 54 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 55 elephants D      move b4-c4 W           .....nn..##...WW
+ 56 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 57 elephants D      move c4-b4 N           .n....n..##..N.W
+ 58 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 59 elephants D      move b4-c4 W           .....nn..##...WW
+ 60 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 61 elephants D      move c4-b4 N           .n....n..##..N.W
+ 62 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 63 elephants D      move b4-c4 W           .....nn..##...WW
+ 64 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 65 elephants D      move c4-b4 N           .n....n..##..N.W
+ 66 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 67 elephants D      move b4-c4 W           .....nn..##...WW
+ 68 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 69 elephants D      move c4-b4 N           .n....n..##..N.W
+ 70 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 71 elephants D      move b4-c4 W           .....nn..##...WW
+ 72 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 73 elephants D      move c4-b4 N           .n....n..##..N.W
+ 74 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 75 elephants D      move b4-c4 W           .....nn..##...WW
+ 76 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 77 elephants D      move c4-b4 N           .n....n..##..N.W
+ 78 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 79 elephants D      move b4-c4 W           .....nn..##...WW
+ 80 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 81 elephants D      move c4-b4 N           .n....n..##..N.W
+ 82 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 83 elephants D      move b4-c4 W           .....nn..##...WW
+ 84 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 85 elephants D      move c4-b4 N           .n....n..##..N.W
+ 86 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 87 elephants D      move b4-c4 W           .....nn..##...WW
+ 88 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 89 elephants D      move c4-b4 N           .n....n..##..N.W
+ 90 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 91 elephants D      move b4-c4 W           .....nn..##...WW
+ 92 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 93 elephants D      move c4-b4 N           .n....n..##..N.W
+ 94 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 95 elephants D      move b4-c4 W           .....nn..##...WW
+ 96 rhinos   D      move b2-b1 N           .n....n..##...WW
+ 97 elephants D      move c4-b4 N           .n....n..##..N.W
+ 98 rhinos   D      move b1-b2 N           .....nn..##..N.W
+ 99 elephants D      move b4-c4 W           .....nn..##...WW
+100 rhinos   D      move b2-b1 N           .n....n..##...WW
+101 elephants D      move c4-b4 N           .n....n..##..N.W
+102 rhinos   D      move b1-b2 N           .....nn..##..N.W
+103 elephants D      move b4-c4 W           .....nn..##...WW
+104 rhinos   D      move b2-b1 N           .n....n..##...WW
+105 elephants D      move c4-b4 N           .n....n..##..N.W
+106 rhinos   D      move b1-b2 N           .....nn..##..N.W
+107 elephants D      move b4-c4 W           .....nn..##...WW
+108 rhinos   D      move b2-b1 N           .n....n..##...WW
+109 elephants D      move c4-b4 N           .n....n..##..N.W
+110 rhinos   D      move b1-b2 N           .....nn..##..N.W
+111 elephants D      move b4-c4 W           .....nn..##...WW
+112 rhinos   D      move b2-b1 N           .n....n..##...WW
+113 elephants D      move c4-b4 N           .n....n..##..N.W
+114 rhinos   D      move b1-b2 N           .....nn..##..N.W
+115 elephants D      move b4-c4 W           .....nn..##...WW
+116 rhinos   D      move b2-b1 N           .n....n..##...WW
+117 elephants D      move c4-b4 N           .n....n..##..N.W
+118 rhinos   D      move b1-b2 N           .....nn..##..N.W
+119 elephants D      move b4-c4 W           .....nn..##...WW
+120 rhinos   D      move b2-b1 N           .n....n..##...WW
+121 elephants D      move c4-b4 N           .n....n..##..N.W
+122 rhinos   D      move b1-b2 N           .....nn..##..N.W
+123 elephants D      move b4-c4 W           .....nn..##...WW
+124 rhinos   D      move b2-b1 N           .n....n..##...WW
+125 elephants D      move c4-b4 N           .n....n..##..N.W
+126 rhinos   D      move b1-b2 N           .....nn..##..N.W
+127 elephants D      move b4-c4 W           .....nn..##...WW
+128 rhinos   D      move b2-b1 N           .n....n..##...WW
+129 elephants D      move c4-b4 N           .n....n..##..N.W
+130 rhinos   D      move b1-b2 N           .....nn..##..N.W
+131 elephants D      move b4-c4 W           .....nn..##...WW
+132 rhinos   D      move b2-b1 N           .n....n..##...WW
+133 elephants D      move c4-b4 N           .n....n..##..N.W
+134 rhinos   D      move b1-b2 N           .....nn..##..N.W
+135 elephants D      move b4-c4 W           .....nn..##...WW
+136 rhinos   D      move b2-b1 N           .n....n..##...WW
+137 elephants D      move c4-b4 N           .n....n..##..N.W
+138 rhinos   D      move b1-b2 N           .....nn..##..N.W
+139 elephants D      move b4-c4 W           .....nn..##...WW
+140 rhinos   D      move b2-b1 N           .n....n..##...WW
+141 elephants D      move c4-b4 N           .n....n..##..N.W
+142 rhinos   D      move b1-b2 N           .....nn..##..N.W
+143 elephants D      move b4-c4 W           .....nn..##...WW
+144 rhinos   D      move b2-b1 N           .n....n..##...WW
+145 elephants D      move c4-b4 N           .n....n..##..N.W
+146 rhinos   D      move b1-b2 N           .....nn..##..N.W
+147 elephants D      move b4-c4 W           .....nn..##...WW
+148 rhinos   D      move b2-b1 N           .n....n..##...WW
+149 elephants D      move c4-b4 N           .n....n..##..N.W
+150 rhinos   D      move b1-b2 N           .....nn..##..N.W

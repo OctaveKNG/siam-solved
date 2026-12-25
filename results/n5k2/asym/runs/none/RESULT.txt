@@ -1,0 +1,11 @@
+Siam(5,2), defender restricted by none, attacker under the full rules; machine M3, 20 threads
+mask 0: slots 3777649359 per role, valid classes 3404697751 per role (44.9 s)
+solve time 10255.0 s
+verify role 0 (D to move): valid 3404697751  win 2296281377  loss 936897082  draw 171519292  errors 0 ; moves mean 27.861 max 83 ; longest win 125, longest loss 126
+verify role 1 (A to move): valid 3404697751  win 2296281377  loss 936897082  draw 171519292  errors 0 ; moves mean 27.861 max 83 ; longest win 125, longest loss 126
+verify: errors 0
+role 0 (D to move) position ...........###........... value D
+role 1 (A to move) position ...........###........... value D
+half 0 = reference table of Siam(5,2)
+half 1 = reference table of Siam(5,2)
+sha256 6d6f1b45e9b30829af11f959cfe1ce1b295eec2ab114c62f7992cff7ca4aa9bb

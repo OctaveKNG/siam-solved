@@ -1,0 +1,17 @@
+[2026-12-19 19:21:51] === job n3k1: N=3 rocks=1 animals per side=1 variant=full rules; threads 28; stop at none
+[2026-12-19 19:21:51] machine: M1, 28 logical CPUs, 62.2 GB RAM
+[2026-12-19 19:21:52] slots 2883; table 0 MB (2 byte(s) per slot); 58 GB RAM available
+[2026-12-19 19:21:52] selftest: out-of-range 0, decode-roundtrip 0, symmetry-invariance 0 ; valid slots 0 of 2883
+[2026-12-19 19:21:52] bench: 20000 positions, 12.61 moves each, 1.140 us per position (1 thread), checksum 55203
+[2026-12-19 19:21:52] rough time of one full pass: 0.0 h with 28 threads (a full solve takes several times that)
+[2026-12-19 19:21:52] solving from scratch
+slots 2883, valid classes 1095 (0.0 s)
+pass 1: +48 wins, +0 losses, anomalies 0 (0.0 s)
+pass 2: +0 wins, +40 losses, anomalies 0 (0.0 s)
+pass 3: +438 wins, +0 losses, anomalies 0 (0.0 s)
+pass 4: +0 wins, +21 losses, anomalies 0 (0.0 s)
+pass 5: +27 wins, +0 losses, anomalies 0 (0.0 s)
+pass 6: +0 wins, +0 losses, anomalies 0 (0.0 s)
+solve time 0.0 s
+[2026-12-19 19:21:52] solved
+[2026-12-19 19:21:53] done: value of the initial position D; table no reference checksum for n3k1; report in out/n3k1/RESULT.txt

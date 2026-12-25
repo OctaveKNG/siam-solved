@@ -1,0 +1,49 @@
+$ python3 -I -
+Theorem 1, n = 5: (True, 183)
+Theorem 1, n = 7: (True, 355)
+Theorem 1, n = 9: (True, 591)
+Alternative layout certificate certificate_first_player_k1_3layouts.json (layouts3): (True, 689)
+Alternative layout certificate certificate_first_player_k1.json (layouts5): (True, 1048)
+
+$ python3 -I python/check_families.py --check results/checks/families_k1.tsv
+Proposition 2: 52983 reachable boards in the union of layouts
+First player defends: 34 held, 30 broken in exactly 8 plies
+Second player defends: all 64 held
+Inclusion-minimal sets for the first player:
+  {b2,d2}
+  {b4,d4}
+  {b2,b4,c2}
+  {b2,b4,c4}
+  {d2,d4,c2}
+  {d2,d4,c4}
+All 64 outcomes match the archived TSV.
+
+$ python3 -I python/searches_k1.py
+Proposition 1: 56 openings at 6 plies, 8 at 8 plies
+freeze: 15138 raw states, held 5747; first player attacks -> holds; first player defends -> broken in 8 plies  (2 s)
+layouts5: 75690 raw states, held 17726; first player attacks -> holds; first player defends -> holds  (14 s)
+n=5: 309 positions satisfy the invariant; 4356 attacker moves; legal pushes 0; moves with no restoring reply 0  (0.3 s)
+n=7: 637 positions satisfy the invariant; 10076 attacker moves; legal pushes 0; moves with no restoring reply 0  (1.1 s)
+n=9: 1093 positions satisfy the invariant; 18228 attacker moves; legal pushes 0; moves with no restoring reply 0  (3.1 s)
+n=11: 1677 positions satisfy the invariant; 28812 attacker moves; legal pushes 0; moves with no restoring reply 0  (7.0 s)
+states 45414 held 11909
+4 ['entre c5 N', 'entre c5 E', 'entre c5 S', 'entre c5 W']
+
+$ python3 -I python/verify_theorem2.py
+row-2 guard (W): 237 positions, 0 failures
+sagged guard (V): 231 positions, 0 failures
+opening (W): 105 positions, 0 failures
+referee from the initial position: (True, 675)
+Three-layout strategy: distinct boards 675 board-counter pairs 858
+By number of rock moves: [(0, 256), (1, 315), (2, 287)]
+
+$ python3 -I python/verify_general_k1.py
+n= 5   boards=  3689   cases I,B,C,S,H=3567,6,16,40,124   case-move pairs=  52718   failures=0
+n= 6   boards=  5849   cases I,B,C,S,H=5609,8,16,40,240   case-move pairs=  91776   failures=0
+n= 7   boards=  8329   cases I,B,C,S,H=7939,10,16,40,388   case-move pairs= 125926   failures=0
+n= 8   boards= 11417   cases I,B,C,S,H=10845,12,16,40,568   case-move pairs= 186108   failures=0
+n= 9   boards= 14761   cases I,B,C,S,H=13975,14,16,40,780   case-move pairs= 230512   failures=0
+n=10   boards= 18777   cases I,B,C,S,H=17745,16,16,40,1024   case-move pairs= 313228   failures=0
+n=11   boards= 22985   cases I,B,C,S,H=21675,18,16,40,1300   case-move pairs= 366098   failures=0
+
+ALL SECTION 5 CHECKS PASSED

@@ -1,0 +1,3 @@
+verify role 0 (D to move): valid 3404697751  win 2280809066  loss 985718435  draw 138170250  errors 0 ; moves mean 27.828 max 83 ; longest win 99, longest loss 92
+verify role 1 (A to move): valid 3404697751  win 2342633256  loss 924581807  draw 137482688  errors 0 ; moves mean 27.861 max 83 ; longest win 91, longest loss 100
+verify: errors 0

@@ -1,0 +1,5 @@
+STATUS: DONE
+job reach_k2 on M3, 8 threads; table out/out_k2/table.bin, sha256 b330b561bbcfd814a129e7e087467ccf3bd4c2a03298a4af91d27395554b7e76
+N=5 K=2: 3404697751 positions reachable from the initial position (up to symmetry), the farthest 24 plies away; search 684.9 s
+  all       3404697751 positions: W 67.44%, L 27.52%, D 171519292 (5.04%); longest win 125, longest loss 126
+  reachable 3404697751 positions: W 67.44%, L 27.52%, D 171519292 (5.04%); longest win 125, longest loss 126

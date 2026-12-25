@@ -1,0 +1,21 @@
+restricted game D, D moves first (elephants = first player); values for the side to move: restricted | full rules
+  1 elephants    D  L26   | D      enter c1 S             (full rules: D)
+  2 rhinoceroses A  W25   | D      enter b1 N             (full rules: L18)
+  3 elephants    D  L24   | W17    move c1-c2 N           (full rules: W17)
+  4 rhinoceroses A  W21   | L16    move b1-b2 N           (full rules: L16)
+  5 elephants    D  L20   | W15    push c2 N              (full rules: W15)
+  6 rhinoceroses A  W15   | L14    enter b1 N             (full rules: L4)
+  7 elephants    D  L14   | W3     push c3 N              (full rules: W3)
+  8 rhinoceroses A  W5    | L2     push b1 N              (full rules: L2)
+  9 elephants    D  L4    | W1     enter a1 N             (full rules: W3)
+      forbidden moves better under the full rules: push c4 N (W1)
+ 10 rhinoceroses A  W3    | L2     push b2 N              (full rules: L2)
+ 11 elephants    D  L2    | W1     move a1-a2 N           (full rules: L2)
+      forbidden moves better under the full rules: push c4 N (W1)
+      PIVOT: under the full rules every allowed move of D loses, a forbidden move does not
+        5 .##..
+        4 .nN..
+        3 .n.#.
+        2 .....
+        1 N....
+          abcde    (elephants to move; string N..........n.#..nN...##..)

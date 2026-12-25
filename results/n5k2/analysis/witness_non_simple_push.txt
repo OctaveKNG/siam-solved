@@ -1,0 +1,25 @@
+
+[attacker to move] n..........###...........  full W21  simple D
+  winning moves (full): enter c1 N W21; enter c5 S W23; enter c5 E W27; enter c5 W W27; enter c1 E W29; enter c1 S W29; enter c1 W W29
+  attacker plays enter c1 N (W21, simple)  ->  defender to move N.n........###...........  full L20  simple D
+  defender replies that hold in the simple game: enter c5 N simple D / full L12; enter c5 E simple D / full L12; enter c5 S simple D / full L12; enter c5 W simple D / full L12
+
+[attacker to move] n.N........###........n..  full W11  simple D
+  winning moves (full): enter-push c1 N W11; move c1-c2 N W21
+  attacker plays enter-push c1 N (W11, simple)  ->  defender to move N.n....n...###........N..  full L10  simple D
+  defender replies that hold in the simple game: move c5-c4 S simple D / full L8
+
+[attacker to move] n.N....N...###...s.......  full W7  simple D
+  winning moves (full): push c1 N W7 [non-simple]
+WITNESS: every winning move of the attacker is a non-simple push
+  values of the attacker's simple moves in the simple game: move c1-d1 N D; move c1-d1 E D; move c1-d1 S D; move c1-d1 W D; move c1-b1 N D; move c1-b1 E D; move c1-b1 S D; move c1-b1 W D ...
+PATH: a1 N (Elephants) | enter c1 N W21 (Rh) | enter c5 N full L12, simple D (El) | enter-push c1 N W11 (Rh) | move c5-c4 S full L8, simple D (El)
+
+--- full-rules optimal line from the witness position
+  1 elephants W7     push c1 N              n......N...#N#...#....s..
+  2 rhinos   L6     move c5-d5 W           n......N...#N#...#.....w.
+  3 elephants W5     rotate c3 E            n......N...#E#...#.....w.
+  4 rhinos   L4     move a1-a2 N           .....n.N...#E#...#.....w.
+  5 elephants W3     push c3 E              .....n.N...#.E#..#.....w.
+  6 rhinos   L2     move a2-a3 N           .......N..n#.E#..#.....w.
+  7 elephants W1     push d3 E              (rock out, mover wins)

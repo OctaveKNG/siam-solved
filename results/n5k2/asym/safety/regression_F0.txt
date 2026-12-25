@@ -1,0 +1,4 @@
+=== regression: old siam_inv.c (commit 443891e) on F0, tables compared byte for byte
+RESULT K=2 family=F0 : held positions attacker-to-move 0, defender-to-move 0 ; first player attacks -> attacker breaks it in 17 plies ; first player defends -> attacker breaks it in 16 plies
+F0 role0: identical to the old siam_inv
+F0 role1: identical to the old siam_inv

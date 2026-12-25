@@ -1,0 +1,33 @@
+[2026-12-19 19:21:53] === job n3k2: N=3 rocks=1 animals per side=2 variant=full rules; threads 28; stop at none
+[2026-12-19 19:21:53] machine: M1, 28 logical CPUs, 62.2 GB RAM
+[2026-12-19 19:21:54] slots 392643; table 0 MB (2 byte(s) per slot); 58 GB RAM available
+[2026-12-19 19:21:54] selftest: out-of-range 0, decode-roundtrip 0, symmetry-invariance 0 ; valid slots 0 of 392643
+[2026-12-19 19:21:54] bench: 20000 positions, 20.49 moves each, 2.547 us per position (1 thread), checksum 44536
+[2026-12-19 19:21:54] rough time of one full pass: 0.0 h with 28 threads (a full solve takes several times that)
+[2026-12-19 19:21:54] solving from scratch
+slots 392643, valid classes 147613 (0.0 s)
+pass 1: +14393 wins, +0 losses, anomalies 0 (0.0 s)
+pass 2: +0 wins, +9397 losses, anomalies 0 (0.0 s)
+pass 3: +65691 wins, +0 losses, anomalies 0 (0.0 s)
+pass 4: +0 wins, +1777 losses, anomalies 0 (0.0 s)
+pass 5: +4300 wins, +0 losses, anomalies 0 (0.0 s)
+pass 6: +0 wins, +2525 losses, anomalies 0 (0.0 s)
+pass 7: +3203 wins, +0 losses, anomalies 0 (0.0 s)
+pass 8: +0 wins, +1641 losses, anomalies 0 (0.0 s)
+pass 9: +2240 wins, +0 losses, anomalies 0 (0.0 s)
+pass 10: +0 wins, +1155 losses, anomalies 0 (0.0 s)
+pass 11: +2331 wins, +0 losses, anomalies 0 (0.0 s)
+pass 12: +0 wins, +2871 losses, anomalies 0 (0.0 s)
+pass 13: +1935 wins, +0 losses, anomalies 0 (0.0 s)
+pass 14: +0 wins, +1300 losses, anomalies 0 (0.0 s)
+pass 15: +1242 wins, +0 losses, anomalies 0 (0.0 s)
+pass 16: +0 wins, +423 losses, anomalies 0 (0.0 s)
+pass 17: +523 wins, +0 losses, anomalies 0 (0.0 s)
+pass 18: +0 wins, +50 losses, anomalies 0 (0.0 s)
+pass 19: +163 wins, +0 losses, anomalies 0 (0.0 s)
+pass 20: +0 wins, +158 losses, anomalies 0 (0.0 s)
+pass 21: +101 wins, +0 losses, anomalies 0 (0.0 s)
+pass 22: +0 wins, +0 losses, anomalies 0 (0.0 s)
+solve time 0.1 s
+[2026-12-19 19:21:54] solved
+[2026-12-19 19:21:58] done: value of the initial position D; table no reference checksum for n3k2; report in out/n3k2/RESULT.txt
